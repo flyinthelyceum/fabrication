@@ -1,0 +1,1433 @@
+{
+ "synthesis": {
+  "bed_facts": [
+   {
+    "fact": "T-slot spacing, centre to centre, on the Shapeoko 5 Pro hybrid table",
+    "value": "Not published. The Carbide 3D specification page has a row labelled 'T-Slot Spacing Center-to-center' with no value. The recheck read the page text only, so a value hidden in an image is not ruled out. Measure it on the machine.",
+    "source_url": "https://carbide3d.com/shapeoko/shapeoko5pro-specs/",
+    "status": "not found"
+   },
+   {
+    "fact": "Machine travel and cutting area (X by Y) for the 5 Pro, by machine size",
+    "value": "Not published in text. The row 'Machine Travel (X) x (Y)' is blank on the specification page. Nobody stated which size of 5 Pro the Innovation Commons owns (2x2, 4x2 or 4x4).",
+    "source_url": "https://carbide3d.com/shapeoko/shapeoko5pro-specs/",
+    "status": "not found"
+   },
+   {
+    "fact": "Thickness of the MDF slats between the T-slots, and how far they stand above the aluminium T-slot rails",
+    "value": "3/4 in MDF, standing about 3 mm above the T-slots. The page describes the table used in the Shapeoko 4 and Shapeoko Pro. It does not name the 5 Pro, so confirm with a depth gauge on this machine.",
+    "source_url": "https://carbide3d.com/shapeoko/hybrid-table/",
+    "status": "confirmed on recheck"
+   },
+   {
+    "fact": "T-slot profile (inside width and height, opening width and depth)",
+    "value": "One community user gives approximately 17 mm wide by 10 mm high for the main slot and 9 mm wide by 4 mm high for the opening. The researcher called this a Nomad 3 thread, but the thread address reads 'shapeoko-pro-xxl-hybrid-table-model', so which machine it describes is unresolved. Starting guess only.",
+    "source_url": "https://community.carbide3d.com/t/shapeoko-pro-xxl-hybrid-table-model/43976",
+    "status": "read once, not rechecked"
+   },
+   {
+    "fact": "Width and number of MDF slats on the 5 Pro",
+    "value": "Not found. A search snippet gave 321.73 mm (12 2/3 in) slat spacing, but the page fetched had no spacing numbers on it.",
+    "source_url": "https://carbide3d.com/shapeoko/shapeoko5pro-specs/",
+    "status": "not found"
+   },
+   {
+    "fact": "Direction the T-slot rails run (along X or along Y), and whether a slot edge is straight and parallel to machine travel",
+    "value": "Not found in any source. Must be checked at the machine.",
+    "source_url": "",
+    "status": "not found"
+   },
+   {
+    "fact": "Thread and nut type for the T-slots",
+    "value": "M6. Carbide 3D staff say the hybrid T-track is specific to the Shapeoko 4, Pro, HDM and 5 Pro, and that the Teez-Nutz T-nuts are made for it. Staff also say a plain square M6 steel nut usually fits and works.",
+    "source_url": "https://community.carbide3d.com/t/shapeoko-t-track/83340",
+    "status": "read once, not rechecked"
+   },
+   {
+    "fact": "Workholding hardware shipped with the 5 Pro",
+    "value": "12 M6 Teez-Nutz and 6 Essentials Clamps, according to a retailer listing seen only as a search snippet. This is not a count of what the lab has; the lab inventory sheet was not checked.",
+    "source_url": "https://www.matterhackers.com/store/l/carbide-3d-shapeoko-5-pro-cnc-router",
+    "status": "snippet or unsourced"
+   },
+   {
+    "fact": "Teez-Nutz product page, Carbide 3D workholding collection, Gator Tooth clamp fit on the hybrid table",
+    "value": "Not opened (the shop returned HTTP 429). No dimensions or fit confirmation.",
+    "source_url": "",
+    "status": "not found"
+   },
+   {
+    "fact": "Homing hardware",
+    "value": "Inductive sensors with dual Y homing.",
+    "source_url": "https://carbide3d.com/shapeoko/shapeoko5pro-specs/",
+    "status": "confirmed on recheck"
+   },
+   {
+    "fact": "Ballscrew accuracy",
+    "value": "Plus or minus 50 micrometres per 300 mm. This is positioning accuracy of the screw, not how repeatably the machine finds home.",
+    "source_url": "https://carbide3d.com/shapeoko/shapeoko5pro-specs/",
+    "status": "read once, not rechecked"
+   },
+   {
+    "fact": "Homing repeatability, vendor figure",
+    "value": "Not published. The specification page gives none.",
+    "source_url": "https://carbide3d.com/shapeoko/shapeoko5pro-specs/",
+    "status": "not found"
+   },
+   {
+    "fact": "Homing repeatability, user report A (a Shapeoko, model not stated as 5 Pro)",
+    "value": "'I see variations on the order of about 1/2 mm.' One user's experience, not a measurement on this machine.",
+    "source_url": "https://community.carbide3d.com/t/can-i-avoid-the-zeroing-process-with-a-fence/39624",
+    "status": "confirmed on recheck"
+   },
+   {
+    "fact": "Homing repeatability, user report B (a Shapeoko, model not stated as 5 Pro)",
+    "value": "Up to plus or minus 0.1 mm, with other users in the thread reporting about 0.001 in. Five times tighter than report A. Neither is from a 5 Pro with inductive sensors.",
+    "source_url": "https://community.carbide3d.com/t/lining-up-a-logo-in-same-spot/71761",
+    "status": "read once, not rechecked"
+   },
+   {
+    "fact": "BitZero V2 (the touch probe that finds work zero): how it probes and what it needs",
+    "value": "Uses a circular bore to probe X and Y, so tool diameter does not matter. Includes 1/4 in and 1/8 in probing pins. Requires Carbide Motion 5.14 or higher. Probing choices: lower-left corner (X, Y and Z together), Z only, or one side (X only or Y only).",
+    "source_url": "https://guides.carbide3d.com/files/pdf/BitZero_V2_Shapeoko.pdf",
+    "status": "confirmed on recheck"
+   },
+   {
+    "fact": "BitZero V2 accuracy tolerance",
+    "value": "Not published. The guide says only that a probing pin gives the most accurate result because it is the same all the way round.",
+    "source_url": "https://guides.carbide3d.com/files/pdf/BitZero_V2_Shapeoko.pdf",
+    "status": "not found"
+   },
+   {
+    "fact": "Whether a BitZero V2 seats properly on the corner of an MDF plate, and how square that corner must be",
+    "value": "Not found in any source.",
+    "source_url": "",
+    "status": "not found"
+   },
+   {
+    "fact": "BitSetter (the fixed tool-length sensor) repeatability",
+    "value": "No published figure. A user report seen only as a search snippet says offsets vary from 0.005 in to 0.015 in.",
+    "source_url": "https://community.carbide3d.com/t/bitsetter-repeatability/22429",
+    "status": "snippet or unsourced"
+   },
+   {
+    "fact": "BitSetter with the MC Etcher (the spring-loaded diamond drag bit)",
+    "value": "Carbide 3D staff: 'Officially we recommend disabling the BitSetter.' Unofficially it works if the etcher's spring preload is set high enough that the BitSetter does not compress it much.",
+    "source_url": "https://community.carbide3d.com/t/mc-etcher-and-bitsetter/90642",
+    "status": "confirmed on recheck"
+   },
+   {
+    "fact": "MC Etcher spring travel and Carbide 3D's recommended compression",
+    "value": "Not found. The only figure is 0.5 mm of plunge used by a third-party maker with a different drag tool.",
+    "source_url": "https://brainright.com/diamond-engraving/",
+    "status": "not found"
+   },
+   {
+    "fact": "Carbide Motion (the machine control software): saving a zero as a Quick Action (a user-made button that runs stored commands)",
+    "value": "Carbide 3D staff member Rob Grzesek: 'there's a button to create a Quick Action to save the current program zero.' The thread does not mention build 654, and the staff post does not say what command the button writes.",
+    "source_url": "https://community.carbide3d.com/t/quick-actions-to-set-zero/92999",
+    "status": "confirmed on recheck"
+   },
+   {
+    "fact": "Carbide Motion: per-jig saved zeros and rapid position points",
+    "value": "A Carbide 3D forum regular (William Adams) uses the rapid position points as origins for jigs, and for some fixtures writes an offset on the fixture and types a manual move to it. A user in the same thread complains there is no stored zero per jig. The thread may predate Quick Actions.",
+    "source_url": "https://community.carbide3d.com/t/multiple-x-y-0-0-presets/13898",
+    "status": "read once, not rechecked"
+   },
+   {
+    "fact": "Carbide Motion: extra work coordinate systems (G55 to G59, the stored offsets other controllers use for one zero per fixture)",
+    "value": "Staff say, in paraphrase, that codes other than the default G54 may be usable but are not guaranteed and should be tested with each update. A user in the thread says Carbide Motion does not use them. Do not build on them.",
+    "source_url": "https://community.carbide3d.com/t/work-offset-gcode-g54-g55-g56-g57-g58-g59/31493",
+    "status": "read once, not rechecked"
+   },
+   {
+    "fact": "Carbide Motion: moving to a stored point in machine coordinates (a G53 move typed into the manual command line)",
+    "value": "Users report doing this ('be sure to preface with G53'). User-reported, not vendor-documented.",
+    "source_url": "https://community.carbide3d.com/t/saving-set-zero-position/79793",
+    "status": "read once, not rechecked"
+   },
+   {
+    "fact": "A saved position's accuracy",
+    "value": "A forum user (not staff) says a saved position 'will be as accurate as the repeatability of your homing switches.'",
+    "source_url": "https://community.carbide3d.com/t/how-accurate-is-bitzero-v2/96618",
+    "status": "read once, not rechecked"
+   },
+   {
+    "fact": "Behaviour of Carbide Motion build 654 specifically: Quick Actions, G53 manual moves, G55, and a tool change from probing pin to etcher with the BitSetter disabled",
+    "value": "Not found. Every Carbide Motion claim comes from forum threads of unknown software version. The official documentation page returned 404.",
+    "source_url": "",
+    "status": "not found"
+   },
+   {
+    "fact": "Z travel and gantry clearance of the 5 Pro",
+    "value": "Not found. Nobody checked plate thickness plus laptop height plus etcher stick-out against it.",
+    "source_url": "https://carbide3d.com/shapeoko/shapeoko5pro-specs/",
+    "status": "not found"
+   },
+   {
+    "fact": "Commercial fixture plate for this table",
+    "value": "Saunders Machine Works sells a Shapeoko 5 Pro fixture plate said to work only with the hybrid T-slot table, with 1.25 in hole spacing. Seen only on a reseller listing that could not be opened (certificate error, then HTTP 410).",
+    "source_url": "https://acceptance.reach.dog/shop/saunders-machine-works/products/shapeoko-5-pro-fixture-tooling-plate",
+    "status": "snippet or unsourced"
+   }
+  ],
+  "principles": [
+   {
+    "principle": "The jig is one piece that lands on the bed one way, located by a fixed interface instead of by truing.",
+    "why": "Two dowel pins (plain ground steel pins in matching holes) define both position and rotation of a removable fixture, and clamps or screws only hold it down. One maker's shop works exactly this way: bronze bushings along the centreline of an MDF spoilboard, matching bushings in every fixture, two 1/4 in steel pins, four clamps. Without a provision for precise location, a forum user notes, a fixture plate shifts every time it comes off and goes back.",
+    "for_this_jig": "This answers the teacher's objection directly: one plate, nothing to true or index separately, on and off without re-machining. The precedent assumes bushings that stay in the bed, which this shared machine may not allow, so that question goes to the teacher before any drawing.",
+    "sources": [
+     "https://miwicnc.gitbook.io/miwicnc/tooling-and-workshop-setup/alignment-and-setup-aids/dowel-pins",
+     "https://makezine.com/article/workshop/7-cnc-fixturing-tips-small-shop/",
+     "https://community.carbide3d.com/t/nomad-work-holding/22009?page=2",
+     "https://support.epiloglaser.com/?p=17919"
+    ],
+    "status": "confirmed on recheck"
+   },
+   {
+    "principle": "Locating and holding are two separate jobs. Locators set position; fasteners only hold.",
+    "why": "The dowel-pin source says clamps or screws are 'only to hold'. Fixture plate makers build this in: smooth dowel holes locate, threaded holes fasten. When a bolt is asked to do both, position depends on how the bolt was tightened, which is what forced truing in the scrapped design.",
+    "for_this_jig": "The M6 bolts into the T-slots (or the clamps) hold the plate down and do nothing else. Whatever sets the plate's position and squareness is a different feature. The same split applies between the laptop and the plate: stops locate, any hold-down only holds.",
+    "sources": [
+     "https://miwicnc.gitbook.io/miwicnc/tooling-and-workshop-setup/alignment-and-setup-aids/dowel-pins",
+     "https://www.xometry.com/resources/machining/complete-guide-to-fixture-plates-tooling-plates-modular-fixtures/",
+     "https://www.carrlane.com/engineering-resources/fixture-design-principles/locating-clamping-principles"
+    ],
+    "status": "confirmed on recheck"
+   },
+   {
+    "principle": "Never locate the same direction twice. Use the minimum number of contacts that fully define position.",
+    "why": "Carr Lane, a fixture component maker: 'Redundant locators restrict the same degree of freedom more than once.' For pins, a diamond pin (a pin relieved on two sides so it locates in one axis only) avoids 'the redundant location that causes binding during loading'. The classic layout is 3-2-1: three points for the first plane, two for the second, one for the third. The recheck confirmed the quotes; the source's wording on damage from over-constraint was not rechecked.",
+    "for_this_jig": "Plate to bed: one round pin plus one diamond pin or a slot, not two round pins, because an MDF plate changes length (see the material principle). Laptop to plate: the deck is the first plane, two contacts spaced far apart on one long edge, one contact on an adjacent short edge. That conflicts with the laser community's habit of a cut-out the laptop drops into; a snug four-sided pocket is the redundant case, and it also blocks lines that run off the lid. The designer must choose, and three contacts is what the primary source supports.",
+    "sources": [
+     "https://www.carrlane.com/engineering-resources/fixture-design-priciples",
+     "https://www.carrlane.com/engineering-resources/technical-information/manual-workholding/locating-devices/locating-pins",
+     "https://www.makino.com/getmedia/b599ac6a-04a1-4f4e-86c9-c5882e911cae/Production-Fixture-Design-(2021).pdf",
+     "https://community.glowforge.com/t/alignment-issues/20264"
+    ],
+    "status": "confirmed on recheck"
+   },
+   {
+    "principle": "On this table the T-slots are for holding. No source shows them working as a position reference.",
+    "why": "A Shapeoko user making new boards for the hybrid table wrote that lining up with the T-tracks 'was too fussy' and screwed into the MDF filler strips instead. The relocation researcher looked for anyone using T-slot keys or a T-slot-registered fence for repeatable position on this table and found no one. Nobody found which way the slots run or whether a slot edge is straight and parallel to machine travel.",
+    "for_this_jig": "A plate squared by tabs or keys in the T-slots rests on an untested assumption and risks repeating the scrapped design's failure. If slot keys are considered at all, the slot edge must first be measured against machine travel. Three researcher notes suggested slot-keyed locators; none had a source.",
+    "sources": [
+     "https://community.carbide3d.com/t/need-a-strategy-for-making-new-hybrid-table-boards/39812"
+    ],
+    "status": "confirmed on recheck"
+   },
+   {
+    "principle": "Let the machine make its own locating holes, then test the fit before trusting it.",
+    "why": "A forum user on Carbide 3D's small Nomad mill says a hole bored on that machine is within 0.02 or 0.03 mm in position and size, while a drilled hole is good to about plus or minus 0.75 mm. That figure is for the Nomad; no figure exists for a Shapeoko. Shapeoko users who cut pin holes in a wasteboard report wobbly, tapered holes when peck drilling with a 1/4 in cutter. One practitioner recommends cutting dowel holes about 0.02 mm undersize, engaging the pin deeply and chamfering the hole mouth.",
+    "for_this_jig": "Locating holes are cut on the Shapeoko with a finishing pass and test-fitted with the real pins, never hand-drilled. Which side gets a tight press fit and which a sliding fit is unsettled: the sources that insist on press fit do not say whether they mean the bed or the fixture, and a plate students lift off cannot be pressed on.",
+    "sources": [
+     "https://community.carbide3d.com/t/nomad-work-holding/22009?page=2",
+     "https://community.carbide3d.com/t/improving-results-when-two-sided-machining-using-locating-pins/27012",
+     "https://community.carbide3d.com/t/workholding-help-milling-a-finished-product/7273"
+    ],
+    "status": "confirmed on recheck"
+   },
+   {
+    "principle": "The jig's zero must be findable from the jig itself. Software memory and homing alone are not a datum until measured.",
+    "why": "Carbide 3D publishes no homing repeatability figure. One user reports about 1/2 mm of variation, another plus or minus 0.1 mm; neither is this machine. Staff confirm Carbide Motion has a button that saves the current zero as a Quick Action, but a user says a saved position is only as good as the homing switches, and extra stored offsets (G55 to G59) are not guaranteed. The BitZero probe can find the lower-left corner of a square feature in one cycle using its probing pin.",
+    "for_this_jig": "The sources disagree on whether students should restore a stored zero or re-probe each session, and the redesign must pick one after two measurements: homing repeatability on this machine, and how much offset the artwork tolerates. Either way a square, probe-able lower-left corner on the plate is the fallback the sources support. Zeroing by jogging and eyeballing a gap was only 'good enough' for the user who described it.",
+    "sources": [
+     "https://carbide3d.com/shapeoko/shapeoko5pro-specs/",
+     "https://community.carbide3d.com/t/can-i-avoid-the-zeroing-process-with-a-fence/39624",
+     "https://community.carbide3d.com/t/lining-up-a-logo-in-same-spot/71761",
+     "https://community.carbide3d.com/t/quick-actions-to-set-zero/92999",
+     "https://community.carbide3d.com/t/how-accurate-is-bitzero-v2/96618",
+     "https://guides.carbide3d.com/files/pdf/BitZero_V2_Shapeoko.pdf",
+     "https://community.carbide3d.com/t/a-method-to-re-use-re-find-locating-pin-origin/26242"
+    ],
+    "status": "confirmed on recheck"
+   },
+   {
+    "principle": "The jig supplies X, Y and squareness. It does not supply Z. Height is set on the lid, every job, with the etcher.",
+    "why": "Carbide 3D staff: 'Officially we recommend disabling the BitSetter' with the MC Etcher, because the spring compresses on the sensor. Laser users report that rubber feet raise a laptop by an amount that varies and that lids can be curved. A drag-engraving maker found depth is set by spring compression and was not much affected by small height variation, zeroing at first contact of the diamond.",
+    "for_this_jig": "No surface on the jig is a height reference for the lid. The setup card needs a Z touch-off on the lid itself. If XY is probed with the probing pin and the BitSetter is off, Z must be set separately after the etcher goes in; no source spells that sequence out, and no source gives the touch-off method on an anodised lid.",
+    "sources": [
+     "https://community.carbide3d.com/t/mc-etcher-and-bitsetter/90642",
+     "https://community.glowforge.com/t/alignment-issues/20264",
+     "https://brainright.com/diamond-engraving/"
+    ],
+    "status": "confirmed on recheck"
+   },
+   {
+    "principle": "Support the device flat from below and keep everything beside it lower than the surface being marked.",
+    "why": "Glowforge's own MacBook guidance says full-lid work needs a jig for exact alignment and the laptop kept parallel to the machine base, achieved by supporting it from underneath. Laser users level with shims or wedges under the base. Nothing in that practice touches the lid.",
+    "for_this_jig": "A flat deck with low edge stops. The laptop is 0.44 in tall closed, so every stop, bolt head and clamp near the lid edge must sit below that. How far below is unknown: no source says how far a spring-loaded tip drops when a line runs off the edge or what it needs to climb back on.",
+    "sources": [
+     "https://community.glowforge.com/t/engraving-your-macbook-pro-silver/23478",
+     "https://community.glowforge.com/t/alignment-issues/20264",
+     "https://community.glowforge.com/t/laser-etching-microsoft-surface-laptop/93430"
+    ],
+    "status": "read once, not rechecked"
+   },
+   {
+    "principle": "Hold with the least force that works, and aim both the holding force and the tool force into the stops.",
+    "why": "Carr Lane: clamp toward the locators, and direct cutting forces into the locators so the clamps do not have to resist them. (These quotes came through a summarising tool and may be paraphrased.) Whether a laptop needs any hold-down under a drag bit is unproven. The only evidence is that one maker taped a hard-drive platter into a fixture on a small machine; the page does not say whether that was sufficient or discuss forces.",
+    "for_this_jig": "Place the stops so the dominant drag direction pushes the laptop onto them. Whether friction of the rubber feet on the deck is enough must be tested on something other than a student's computer before the first real job. No source was found for hold-downs that stay under 0.44 in or for non-marring contact materials.",
+    "sources": [
+     "https://www.carrlane.com/engineering-resources/fixture-design-principles/locating-clamping-principles",
+     "https://www.carrlane.com/en-us/engineering-resources/technical-design-information/machining-operations-fixture-layout",
+     "https://softsolder.com/2019/10/07/cnc-3018-pro-hd-and-cd-fixtures/"
+    ],
+    "status": "read once, not rechecked"
+   },
+   {
+    "principle": "Mistake-proof with shape, not instructions: the jig goes on the bed one way and the part goes on the jig one way.",
+    "why": "Carr Lane: the simplest foolproofing is one or two pins positioned so only the correct orientation fits. Makino's fixture guide warns that operators will not always load a generally symmetric part correctly and recommends part guides. A laser maker's jig guide uses an arrow to the table corner so the jig has one home.",
+    "for_this_jig": "Use unequal or offset locating features so the plate cannot go on rotated, and a feature that stops the laptop going in turned 180 degrees. Nobody found what that feature is for this laptop (hinge edge versus front edge), so it depends on measuring the real device.",
+    "sources": [
+     "https://www.carrlane.com/engineering-resources/fixture-design-priciples",
+     "https://www.makino.com/getmedia/b599ac6a-04a1-4f4e-86c9-c5882e911cae/Production-Fixture-Design-(2021).pdf",
+     "https://support.epiloglaser.com/?p=17919"
+    ],
+    "status": "read once, not rechecked"
+   },
+   {
+    "principle": "Treat MDF as a material that moves and wears: reference from one point, leave float, and do not cycle bare threads or bare holes.",
+    "why": "The industry MDF standard allows linear expansion up to 0.33 percent between 50 and 80 percent relative humidity, about 0.056 in over 17 in, and says panels may stop conforming after storage. The Composite Panel Association says humidity swelling is not fully recovered on drying. A practitioner reports screw threads in an MDF jig loosening after about 60 uses. Static screw holding is high (the standard's minimum is 222 lb face, 177 lb edge), so the weakness is repetition, not strength. The room's real humidity range is unknown; an air-conditioned room in Phoenix may swing far less than the standard's test range.",
+    "for_this_jig": "Over a 12 in pin spacing the allowed movement is about 1 mm, which is why two round pins cannot be relied on and why laptop stops need float or a single reference corner. Anything students tighten repeatedly should go into metal (the T-slot nuts, or a threaded insert), not bare MDF. Moisture-resistant MDF (grade MR10) halves the allowed thickness swell and is the cheapest upgrade. Sealing is common practice but no source measured its benefit. Acrylic, plastics and plywood were not shown to be clearly better.",
+    "sources": [
+     "https://res.cloudinary.com/hdi/image/upload/v1621251940/Suppliers/Guides/CPA_ANSI_MDF_For_Interior_Applications.pdf",
+     "https://www.compositepanel.org/wp-content/uploads/23-CPA-0043_Print_Technical-Bulletin_2_DimensionalStability_F.pdf",
+     "https://community.carbide3d.com/t/workholding-help-milling-a-finished-product/7273",
+     "https://research.fs.usda.gov/download/treesearch/37420.pdf",
+     "https://www.plasticsintl.com/media/tnnnhext/acrylic-cast-data-sheet.pdf"
+    ],
+    "status": "confirmed on recheck"
+   },
+   {
+    "principle": "Design for the shared-shop routine: clear bed before and after, few fasteners with a home, clean locating faces, a storage place, and a dry run.",
+    "why": "A public library's CNC guide tells users to redo XY zero whenever material moves and to return screws and clamps to their place. The University of Texas guide makes a clear bed a pre-run step. Harvard's shared CNC procedure requires prompt removal of everything, offers no storage in the room, and requires a dry run above the work to verify program, stock and origin. Fixture guides add that locating faces must be free of debris and should be relieved so a speck cannot hold the part off its datum.",
+    "for_this_jig": "The jig needs its own labelled storage place off the machine, the fewest possible loose fasteners, relieved inside corners at each stop so MDF dust from other jobs cannot sit behind the laptop, and a setup card that opens with 'bed clear' and includes an air pass above the lid. No school or makerspace source was found for a setup card or label that lives with a fixture, so that part is practice to invent, not practice to copy.",
+    "sources": [
+     "https://research.ppld.org/cnc/machineguide",
+     "https://cloud.wikis.utexas.edu/wiki/spaces/SOAdigitech/pages/75237739/How+to+use+the+CNC+Router",
+     "https://fablab.gsd.harvard.edu/standard-operating-procedure-sop/cnc-router",
+     "https://www.makino.com/getmedia/b599ac6a-04a1-4f4e-86c9-c5882e911cae/Production-Fixture-Design-(2021).pdf",
+     "https://www.carrlane.com/engineering-resources/fixture-design-principles/locating-clamping-principles"
+    ],
+    "status": "read once, not rechecked"
+   }
+  ],
+  "relocation_methods": [
+   {
+    "method": "Two dowel pins between the fixture and holes in the bed",
+    "how_it_works": "Two plain steel pins pass through matching holes in the plate and in the bed surface. Together they fix the plate's position and rotation. Separate bolts or clamps hold it down.",
+    "repeatability": "Stated as the standard method (confirmed on recheck). One forum user claims locations can be picked back up within 0.02 mm on a Carbide 3D Nomad with machine-bored holes; that is a claim on a different machine, read once. No measured figure exists for a Shapeoko. Result depends on hole quality: Shapeoko users report wobbly, tapered holes when peck drilling.",
+    "cost_to_operator_each_use": "Set the plate over two pins, fasten. No truing, no machining. Zero is either restored from a stored value or probed, depending on how far homing can be trusted.",
+    "fits_this_bed": "Only if two holes may live permanently in an MDF slat. That is a question for the teacher, whose rule is that nothing stays bolted to the bed. Bare MDF holes have no cycle-life data, and the holes are lost or altered when the slats are resurfaced or replaced.",
+    "sources": [
+     "https://miwicnc.gitbook.io/miwicnc/tooling-and-workshop-setup/alignment-and-setup-aids/dowel-pins",
+     "https://community.carbide3d.com/t/nomad-work-holding/22009?page=2",
+     "https://community.carbide3d.com/t/improving-results-when-two-sided-machining-using-locating-pins/27012"
+    ]
+   },
+   {
+    "method": "One round pin plus one diamond pin or slot",
+    "how_it_works": "Same as two pins, but the second pin is relieved on two sides (a diamond pin) or sits in a slot, so it controls rotation only and does not fight the first pin over the distance between them.",
+    "repeatability": "No figure given. Carr Lane states it avoids the binding that two full pins cause during loading (confirmed on recheck).",
+    "cost_to_operator_each_use": "Same as two pins, with less chance of the plate jamming when it has grown or shrunk.",
+    "fits_this_bed": "Same permission question as two pins. It is the better variant for an MDF plate, which may change by about 1 mm over a 12 in pin spacing across the humidity range in the MDF standard.",
+    "sources": [
+     "https://www.carrlane.com/engineering-resources/technical-information/manual-workholding/locating-devices/locating-pins",
+     "https://res.cloudinary.com/hdi/image/upload/v1621251940/Suppliers/Guides/CPA_ANSI_MDF_For_Interior_Applications.pdf"
+    ]
+   },
+   {
+    "method": "Metal bushings in the bed and in each fixture, loose steel pins, clamps",
+    "how_it_works": "A maker fitted bronze bushings along the centreline of an MDF spoilboard and matching bushings in every fixture. Two 1/4 in steel dowel pins drop through; four clamps hold the fixture. The maker keeps X and Y coordinates once the machine is homed.",
+    "repeatability": "No number given. It is the only published account that matches the whole pattern (confirmed on recheck). The maker's control software is not stated, so keeping coordinates may not carry over to Carbide Motion.",
+    "cost_to_operator_each_use": "Place fixture, drop two pins, clamp with four clamps.",
+    "fits_this_bed": "Requires bushings that stay in a bed slat, flush with the surface. Same permission question. No source was found for the bushing type, bore, or how it is retained in MDF. The claim that bushed holes outlast bare MDF is the researcher's inference, not a finding.",
+    "sources": [
+     "https://makezine.com/article/workshop/7-cnc-fixturing-tips-small-shop/"
+    ]
+   },
+   {
+    "method": "A removable spoilboard located by alignment dowels",
+    "how_it_works": "A Shapeoko user's spoilboard sits on the hybrid table and is put back in the same place using stainless alignment dowels (an 8 by 45 mm dowel is mentioned).",
+    "repeatability": "No figure given. Read once.",
+    "cost_to_operator_each_use": "Lift the board on and off the dowels.",
+    "fits_this_bed": "Shows the dowel pattern has been done on a hybrid table. Where the dowels seat in the table was not captured in the findings, so it needs a re-read before it is copied.",
+    "sources": [
+     "https://community.carbide3d.com/t/my-spoilboard-system-and-how-it-works/59018"
+    ]
+   },
+   {
+    "method": "A fence or corner stop that stays on the machine",
+    "how_it_works": "A stop is fixed to the bed, either a fence at the machine's front-left rapid position or a corner square bolted to the frame bolts at the back corner. Work is pushed against it every time.",
+    "repeatability": "Limited by homing repeatability, which users report as anywhere from 0.1 mm to about 0.5 mm.",
+    "cost_to_operator_each_use": "Push the work against the stop. Nothing to set.",
+    "fits_this_bed": "Poor fit. It stays on the bed, which the shop rule and three shared-shop procedures forbid, and the corner-square version sits where the router cannot reach.",
+    "sources": [
+     "https://community.carbide3d.com/t/can-i-avoid-the-zeroing-process-with-a-fence/39624",
+     "https://community.carbide3d.com/t/shapeoko-pro-fences-show-and-tell/30251/2"
+    ]
+   },
+   {
+    "method": "Keys or tabs registered in the T-slots",
+    "how_it_works": "Features on the underside of the plate drop into the T-slot openings to set position and squareness.",
+    "repeatability": "Unknown. No source describes anyone doing it on this table.",
+    "cost_to_operator_each_use": "In principle, drop on and bolt.",
+    "fits_this_bed": "Unsupported. A user found lining up with the T-tracks 'too fussy' (confirmed on recheck). Slot direction, straightness and parallelism to machine travel are all unmeasured. It leaves nothing on the bed, which is its one attraction.",
+    "sources": [
+     "https://community.carbide3d.com/t/need-a-strategy-for-making-new-hybrid-table-boards/39812"
+    ]
+   },
+   {
+    "method": "No mechanical register: bolt the plate down roughly, then probe a square corner with the BitZero each session",
+    "how_it_works": "The plate carries a square lower-left corner. The student sets the BitZero on it and runs the corner probing cycle with a probing pin, which sets X, Y and Z zero.",
+    "repeatability": "No vendor tolerance. A corner probe finds a point; the findings give no way for it to square the plate to the machine axes.",
+    "cost_to_operator_each_use": "Fit the probing pin, run one probe cycle, then swap to the etcher and set Z separately on the lid.",
+    "fits_this_bed": "Leaves nothing on the bed and uses hardware the machine has. Squareness is unsolved, and whether a BitZero seats well on an MDF corner is unchecked.",
+    "sources": [
+     "https://guides.carbide3d.com/files/pdf/BitZero_V2_Shapeoko.pdf",
+     "https://research.ppld.org/cnc/machineguide"
+    ]
+   },
+   {
+    "method": "Stored zero in software, once the plate is physically back in place",
+    "how_it_works": "A Carbide Motion Quick Action that saves and restores the current zero, a rapid position point used as the jig origin, or a machine coordinate written on the fixture and typed as a manual G53 move.",
+    "repeatability": "Only as good as homing, and only if the plate returned to the same spot. This is a way to recover zero, not a way to locate the plate.",
+    "cost_to_operator_each_use": "One button or one typed line after homing.",
+    "fits_this_bed": "Possible if build 654 has the Quick Action button; not verified. Extra stored offsets (G55 to G59) are not guaranteed in Carbide Motion.",
+    "sources": [
+     "https://community.carbide3d.com/t/quick-actions-to-set-zero/92999",
+     "https://community.carbide3d.com/t/multiple-x-y-0-0-presets/13898",
+     "https://community.carbide3d.com/t/saving-set-zero-position/79793",
+     "https://community.carbide3d.com/t/work-offset-gcode-g54-g55-g56-g57-g58-g59/31493"
+    ]
+   },
+   {
+    "method": "Jog to the fixture's edges or to a pin hole and record coordinates by eye",
+    "how_it_works": "The operator jogs a cutter or a dowel held in the collet to the fixture's edges or over a pin hole, reads the coordinates, and sets zero from them.",
+    "repeatability": "'Good enough' in the user's own words, with loose holes blamed. No figure.",
+    "cost_to_operator_each_use": "Several minutes of careful jogging and judgement every session.",
+    "fits_this_bed": "Works anywhere but is the wrong task to hand a beginner on someone's laptop.",
+    "sources": [
+     "https://community.carbide3d.com/t/a-method-to-re-use-re-find-locating-pin-origin/26242",
+     "https://community.carbide3d.com/t/making-a-mold-to-hold-an-item-for-etching/83417"
+    ]
+   },
+   {
+    "method": "Machine the locating feature in place on the bed",
+    "how_it_works": "A pocket or edge is cut into a board while it is bolted down, so the feature is true to the machine where it sits.",
+    "repeatability": "True as cut, but lost the moment the board is unbolted.",
+    "cost_to_operator_each_use": "Re-machining after every removal.",
+    "fits_this_bed": "This is how the scrapped design worked. It does not relocate.",
+    "sources": [
+     "https://community.carbide3d.com/t/need-a-strategy-for-making-new-hybrid-table-boards/39812"
+    ]
+   },
+   {
+    "method": "Commercial fixture plate or zero-point clamping system",
+    "how_it_works": "A precision plate with a grid of dowel and threaded holes, or a set of clamping receivers that pull a pallet onto fixed points.",
+    "repeatability": "A commercial plate specifies hole bores within 0.0004 in. Zero-point figures come from vendors; the one trade article read supports only that a fixture moves between machines without losing accuracy.",
+    "cost_to_operator_each_use": "Drop on and lock.",
+    "fits_this_bed": "A Saunders plate for the 5 Pro hybrid table exists according to a reseller snippet with 1.25 in hole spacing, unverified. A plate stays on the bed, and the precision figures do not transfer to holes cut in MDF.",
+    "sources": [
+     "https://www.xometry.com/resources/machining/complete-guide-to-fixture-plates-tooling-plates-modular-fixtures/",
+     "https://ctemag.com/articles/tips-using-zero-point-clamping-systems/",
+     "https://www.fabrico.io/blog/zero-point-clamping-systems/",
+     "https://acceptance.reach.dog/shop/saunders-machine-works/products/shapeoko-5-pro-fixture-tooling-plate"
+    ]
+   },
+   {
+    "method": "Orientation mark only",
+    "how_it_works": "A laser maker's guide marks the jig with an arrow and places it at the top-left corner of the table.",
+    "repeatability": "Visual placement; no figure. Laser practice, where the tool applies no force.",
+    "cost_to_operator_each_use": "Place by eye against the corner.",
+    "fits_this_bed": "Useful as a label so the plate has one obvious home, not as the locating method.",
+    "sources": [
+     "https://support.epiloglaser.com/?p=17919"
+    ]
+   }
+  ],
+  "requirements_checklist": [
+   "State the tolerance budget first: how much sideways offset and how much rotation the artwork can absorb on a lid before it looks wrong.",
+   "Ask the teacher whether two flush holes or bushings may stay permanently in one bed slat, or whether nothing at all may remain.",
+   "Name the machine size (2x2, 4x2 or 4x4) and measure the bed: T-slot spacing, slot opening and depth, slat width and count, which way the slots run, how far the slats stand above the rails, and X and Y travel.",
+   "Measure whether a T-slot edge is straight and parallel to machine travel before treating it as any kind of reference.",
+   "Measure homing repeatability on this machine with a dial indicator over repeated homing cycles.",
+   "Check Carbide Motion build 654 for the save-zero Quick Action, typed G53 moves, and what a tool change does with the BitSetter disabled.",
+   "Decide how the single plate finds the bed in both position and rotation with no truing and no machining in place.",
+   "Say what the bed keeps when the plate is off, and what happens to that feature when slats are resurfaced or replaced.",
+   "Decide how job zero is recovered each session: a stored zero, a probe cycle, or both, using the homing measurement and the tolerance budget.",
+   "Place the probe corner where the BitZero and probing pin clear the laptop, and confirm the BitZero seats on that corner.",
+   "List which laptops must fit: which MacBook Air generations, the 15 inch model, and laptops with cases, skins or stickers.",
+   "Measure a real laptop: lid outline and corner radius, edge profile and the height a stop actually touches, base outline versus lid outline, foot positions and height, hinge edge versus front edge.",
+   "Choose the three edge contacts (two on one edge, one on the adjacent edge) and the feature that stops the laptop going in turned around.",
+   "Decide how the lid centre is found: from the edge stops and nominal dimensions, or from something measured on the lid, and check it against where the Apple logo sits.",
+   "Set the maximum height of everything near the lid, and find out by test how far the etcher tip drops off the lid edge and what it needs to climb back on.",
+   "Decide whether the laptop needs a hold-down, by testing drag force against the grip of the feet, and keep any hold-down below lid height and pushing toward the stops.",
+   "Write the Z procedure: how the etcher is touched off on an anodised lid and how much spring compression is used.",
+   "Check whether stylus pressure on a closed lid can mark the display behind it before any student laptop is used.",
+   "Check vertical room: plate thickness plus laptop height plus etcher length against Z travel and gantry clearance.",
+   "Choose the plate material and what the repeatedly tightened fasteners thread into, given that bare MDF threads loosen with use.",
+   "Choose what touches the laptop so it cannot scratch it.",
+   "Count the loose pieces and give each a home: plate, pins, bolts, and a labelled storage place off the machine.",
+   "Decide whether the laptop is loaded on the plate at the machine or away from it, given that an unclamped laptop can shift while the plate is carried.",
+   "Give students a quick check that the jig is still true, such as one dimension they can verify, since MDF moves and does not fully recover.",
+   "Write the setup card last: bed clear, plate on, zero, Z on lid, air pass above the lid, run, plate off, bed clear."
+  ],
+  "open_unknowns": [
+   "Which size of Shapeoko 5 Pro the Innovation Commons owns, and its X and Y travel.",
+   "T-slot spacing, slot opening width and depth, slat width and slat count on this bed. Carbide 3D publishes none of them in text.",
+   "Which way the T-slot rails run, and whether a slot edge is straight and parallel to machine travel.",
+   "Whether the slats on the 5 Pro stand about 3 mm above the rails, as the page for the Shapeoko 4 and Pro says.",
+   "Whether the community slot dimensions (about 17 by 10 mm and 9 by 4 mm) describe this table. The researcher's label and the thread address disagree about which machine the thread covers.",
+   "Homing repeatability of this machine. Forum reports of 0.1 mm and 0.5 mm come from other machines.",
+   "The tolerance the artwork can absorb in offset and rotation. No finding states it, and every locating decision depends on it.",
+   "Whether the teacher will allow flush pin holes or bushings to stay in a bed slat. If not, no sourced method remains for registering a plate that leaves nothing behind.",
+   "What happens to any bed-side reference when slats are scarred by other jobs, resurfaced or replaced.",
+   "How a plate located only by probing would be squared to the machine axes. The BitZero guide describes setting zero, not measuring rotation.",
+   "Whether a BitZero V2 seats and reads reliably on the corner of an MDF plate, and how long that corner stays square.",
+   "Whether Carbide Motion build 654 has the save-zero Quick Action, accepts typed G53 moves, supports any offset beyond G54, and how it handles a tool change with the BitSetter disabled.",
+   "How to set Z with the MC Etcher on an anodised lid, and the etcher's spring travel and recommended compression. The critic raised that electrical probing may not work on that surface; no source confirms or denies it.",
+   "What the drag bit does when a line runs off the lid: how far the tip drops, what clearance the stops need below lid height, and whether the tip snags or chips coming back on.",
+   "The sideways force of the drag bit on anodised aluminium and the grip of MacBook feet on the deck material, which decide whether the laptop slides.",
+   "Whether point pressure from the stylus on a closed lid can mark the display, and how much the lid flexes. No source at all.",
+   "The laptop's real geometry and tolerances: corner radius, edge profile, base versus lid outline, foot positions and height, hinge edge versus front edge. The 11.97 by 8.46 by 0.44 in figures in the brief have no source in the findings.",
+   "Which laptops must fit: older wedge-shaped Airs, 15 inch Airs, and laptops with cases or skins.",
+   "Where the Apple logo sits relative to the lid centre, and how the lid centre is to be found.",
+   "What feature physically prevents loading the laptop turned 180 degrees.",
+   "Bushing hardware for MDF (type, bore, retention) and how many insertions a bare MDF pin hole survives.",
+   "Which holes get a press fit and which a sliding fit. The sources that insist on press fit do not say which side they mean.",
+   "The room's real humidity and temperature range, which decides how much of the MDF standard's 0.33 percent applies.",
+   "Flatness of a 3/4 in MDF plate of roughly 17 by 13 in, how to store it flat, how fast a locating edge wears, and whether sealing reduces swelling.",
+   "Whether plywood moves less than MDF in plane. The industry chart was ambiguous and the plywood figures could not be tied to their bars.",
+   "Thermal movement of HDPE and UHMW plastics (about 6 to 11 x 10^-5 per degree Fahrenheit) rests on search summaries only.",
+   "Low-profile hold-downs under 0.44 in and non-marring contact materials. Nothing found.",
+   "Vertical clearance: plate plus laptop plus etcher against Z travel and gantry height, and whether Essentials Clamps holding the plate stand taller than the lid inside the tool's overtravel.",
+   "How many Teez-Nutz and Essentials Clamps the lab actually has. The count of 12 and 6 is a retailer snippet; the lab inventory sheet was not checked.",
+   "Any school or makerspace precedent for a setup card, label or storage rule that lives with a shop-made fixture.",
+   "Exact wording of quotes from Carr Lane and the zero-point clamping blog, which passed through a summarising tool, and of the staff statement on G54 to G59, which was given as a paraphrase. Re-read before quoting in the design."
+  ],
+  "retracted": [
+   "Partly retracted: 'the Quick Action generated by Carbide Motion is G10 L2 P1, per Carbide 3D staff.' The page has staff member Rob Grzesek saying only that a button creates a Quick Action to save the current zero. The text 'G20 G10 L2 P1 X___ Y___' appears in a different user's post, and build 654 is not mentioned.",
+   "Partly retracted: 'one maker judged tape enough to hold work for drag engraving.' The page only lists 'taping a platter in a fixture' as a step in the maker's routine. It does not say the tape was sufficient and does not discuss drag forces.",
+   "Corrected label: the Carbide 3D hybrid table page was called 'Nomad-era text'. The page covers the table used in the Shapeoko 4 and Shapeoko Pro and mentions Nomad tubes. It does not name the 5 Pro, so the 3 mm figure still needs confirming on this machine.",
+   "Narrowed: 'a hole bored on a hobby CNC is good to 0.02 to 0.03 mm.' The page says this of a hole bored on the Nomad specifically. It is not a figure for hobby machines in general or for the Shapeoko.",
+   "Not two sources: the Make magazine fixturing article was cited under two addresses (makezine.com/article/workshop/7-cnc-fixturing-tips-small-shop/ and makezine.com/?p=510957) with the identical quote. It is one article and counts once.",
+   "Set aside, snippet contradicted by a page read: 'Carbide Motion does not support G55 to G59.' The researcher who read the thread reports staff saying other codes may be usable but are not guaranteed and should be tested with each update.",
+   "Set aside, unconfirmed snippet: slat spacing of 321.73 mm (12 2/3 in). The page fetched had no spacing numbers.",
+   "Not used as facts, because they are researcher inferences with no source: a laptop with ribbed feet will not seal for vacuum holding; the Nomad is stiffer than the Shapeoko; acrylic is brittle at pin holes when cut in-house; a 13 inch MacBook Air is nearly symmetric; bushed holes survive student use better than bare MDF.",
+   "Not rechecked and not relied on: the Carr Lane wording that over-constraint 'can damage the part or the fixture'. The recheck confirmed only the sentence defining redundant locators."
+  ]
+ },
+ "critique": {
+  "contradictions": [
+   "Stored zero versus re-probe. 'principles' (fabrico.io zero-point finding) says keep one stored work-zero for the jig 'so nobody re-probes', and 'shared' (William Adams, thread 13898) says a student can type one MDI move to a coordinate written on the fixture. 'bed' (thread 96618) says a saved position is only as good as the homing switches and tells us to re-probe the jig corner each session, and 'shared' (thread 39624) says to put a BitZero probe target on the jig. The redesign has to pick one.",
+   "Homing repeatability. 'shared' reports about 1/2 mm of homing variation (thread 39624) and also +/-0.1 mm or 0.001 in (thread 71761). The two numbers differ by a factor of five and neither is from a Shapeoko 5 Pro with inductive sensors. 'bed' confirms Carbide 3D publishes no figure.",
+   "Does Carbide Motion remember a jig's zero. 'shared' (thread 13898) says Carbide Motion has no per-jig saved zero. 'bed' (thread 92999, Carbide 3D staff) says Carbide Motion has a button that creates a Quick Action to save the current program zero. The 'shared' thread is older and may predate Quick Actions; neither was checked on build 654.",
+   "G55 to G59. Same forum thread (31493), two readings. 'bed' read the page and reports staff saying other work coordinate systems may work but are not guaranteed. 'shared' saw only a search snippet and reports 'CM doesn't support G55-59'. 'principles' then recommends storing offsets against each fixture ID, which presumes the feature exists.",
+   "T-slots as an XY register. 'relocate' (thread 39812) says users found lining a board up with the T-tracks 'too fussy' and found nobody using T-slot keys for repeatable location. 'principles' proposes 'two dowels or a corner stop into the T-slot table', 'shared' proposes 'bed T-slot-keyed locators', and 'bed' talks about sizing 'any key or tab that drops into' the slot. Three findings assume a method the fourth could not find anyone using.",
+   "Pin precision versus the plate material. 'relocate' quotes fixture recovery to about 0.02 mm on two pins and holes bored to 0.02 to 0.03 mm. 'material' (ANSI A208.2) allows MDF 0.33 percent linear expansion, which over a 12 in pin spacing is about 1 mm, roughly 40 times the quoted pin precision. Two round pins in an MDF plate cannot hold that figure across seasons; this is the case for one round pin plus one diamond pin or slot.",
+   "Pin fit. 'relocate' says a student-removed fixture wants a slip fit on the fixture side. 'relocate' (thread 27012) also cites a user who insists on press fit to avoid slop, and 'material' (thread 7273) says drill dowel holes 0.02 mm undersize for a light press fit. Press fit and student-removable are opposite requirements unless the press fit is in the bed and the slip fit is in the plate; no finding says which holes those quotes refer to.",
+   "Pocket versus three points. 'device' (Glowforge threads) calls a cut-out the laptop drops into, or a fence nest sized to the laptop, the standard maker answer. 'principles' (Carr Lane) says use exactly three edge contacts, two on the long edge and one on the short, and never force a slightly out-of-square laptop against four edge stops. 'material' adds that an MDF pocket must be cut with float because it moves. A snug four-sided pocket violates both.",
+   "Does the laptop need clamping. 'principles' (Carr Lane) says any hold-down must push the MacBook into its stops with a corner-pushing or spring-biased edge clamp. 'device' says the common practice is a flat deck with no clamping on the lid, and that edge fences plus friction or light tape may hold. 'device' also contradicts itself: one finding says the drag bit pushes sideways so the jig needs real stops, another says drag engraving puts little side force on the work.",
+   "How Z is set. 'bed' says set Z by 'a jig-referenced test scribe or by probing the lid surface'. 'device' (Carbide 3D staff, thread 90642) says disable the BitSetter and touch Z off on the lid, and that the jig should not depend on a tool-length measurement. A test scribe on the jig is a jig-referenced Z, which 'device' (rubber feet, curved lids) says cannot predict lid height.",
+   "Probe-pin swap versus BitSetter off. 'bed' says probe XY with the BitZero probing pin and then swap in the etcher. 'device' says the BitSetter must be disabled for the MC Etcher. With the BitSetter off, a tool change does not carry Z across, so the two instructions only fit together if XY is probed with the pin and Z is touched off separately with the etcher. Neither finding says so.",
+   "Loading away from the machine. 'principles' says the student loads the laptop onto the plate offline and then drops the loaded plate onto the bed. 'device' says the laptop is held by friction or light tape with no clamp. Carrying a plate with an unclamped laptop on it and lowering it onto two pins is how the laptop shifts or falls.",
+   "Zeroing by jogging. 'device' (thread 83417) calls jogging a bit to a fixture's edges and recording coordinates 'an accepted Carbide workflow'. 'relocate' (thread 26242) says students should not zero by jogging and eyeballing and should use a BitZero cycle instead.",
+   "Material choice. 'material' (thread 7273) cites a warning against MDF for a cycled fixture and a recommendation of acrylic or aluminium. The same researcher's data-sheet finding says acrylic is not dimensionally better than MDF and is brittle at pin holes. 'device' calls HDPE or Starboard 'a proven etching base' while 'material' says polyolefins move thermally two to three times as much as acrylic. 'material' also says plywood gives little in-plane advantage over MDF, on a chart it admits it could not read cleanly.",
+   "A stop left on the bed. 'relocate' (thread 30251) and 'shared' (fence at the SW rapid position, thread 39624) describe fixed stops that stay on the machine. The job context says nothing stays bolted to the bed between jobs, and 'shared' cites three SOPs that require a clear bed. 'relocate' itself notes the corner square sits where the router cannot reach.",
+   "One source counted twice. 'relocate' (makezine.com/article/workshop/7-cnc-fixturing-tips-small-shop/) and 'shared' (makezine.com/?p=510957) quote the identical sentence, so this is one article under two URLs, not two confirmations. They also describe it differently: 'shared' says bronze bushings, 'relocate' says only bushings and adds 'steel pins' and 'keeps machine coordinates after homing'. That maker's controller is not stated, so the stored-coordinates part may not transfer to Carbide Motion.",
+   "Provenance of the two bed-geometry findings. 'bed' labels the carbide3d.com/shapeoko/hybrid-table/ page 'Nomad-era text' and labels the slot-dimension thread 'a Nomad 3 thread', but the thread's URL slug is 'shapeoko-pro-xxl-hybrid-table-model' and the page lives under /shapeoko/. Either the labels or the URLs are wrong; the 3 mm proud figure and the 17x10 / 9x4 mm slot guess hang on which."
+  ],
+  "gaps": [
+   "Nobody found the T-slot pitch, slot opening width, slot depth, MDF slat width or slat count for the 5 Pro, and nobody stated which size of 5 Pro the lab owns (2x2, 4x2 or 4x4) or its XY travel. All of it must be measured on the machine.",
+   "Nobody found which way the T-slot extrusions run (along X or along Y), or whether a slot edge is straight and parallel to machine travel closely enough to square a plate against. Without that, a slot-keyed plate has no known squareness.",
+   "Nobody stated a tolerance budget: how much XY offset and how much rotation the artwork can absorb before it looks wrong on a lid. Every pin, probe and material decision depends on that number, and it decides whether 0.5 mm of homing error even matters.",
+   "Nobody measured homing repeatability on this machine. The two forum figures (0.1 mm and 0.5 mm) are from other machines.",
+   "Nobody asked whether a flush, non-bolted feature may live permanently in the bed (two bushings or pin holes in one MDF slat). The teacher's rule is that nothing stays bolted to the bed; whether a flush bushing counts is a question only he can answer, and the pinned-plate approach depends on it.",
+   "Nobody addressed what happens to a bed-side datum when the slats are resurfaced, replaced or scarred. On a shared router other students' through-cuts score the slats, so the surface the plate sits on is neither flat nor at a fixed height, and pin holes in a slat disappear when the slat is replaced.",
+   "Nobody found a removable way to register a plate to the hybrid table that leaves nothing behind. 'relocate' explicitly found no one using T-slot keys. If permanent bushings are refused, the redesign has no sourced method.",
+   "Nobody found bushing hardware for MDF: type (press-fit drill bushing, flanged), bore size, how it is retained in MDF, or how many insertion cycles a bare MDF pin hole survives. The statement that bushed holes outlast bare MDF is the researcher's inference with no source.",
+   "Nobody checked whether a BitZero V2 seats properly on an MDF plate corner, how square and durable that corner must be, or where the probe corner should sit relative to the laptop so the probing pin and BitZero clear the lid.",
+   "Nobody found the MC Etcher Z procedure on an anodised lid: the diamond tip and the anodised surface are both non-conductive, so electrical probing on the lid may not work at all. The only compression figure (0.5 mm) is from a third-party maker with a different tool; the MC Etcher's spring travel and Carbide 3D's recommended compression were not found.",
+   "Nobody checked how Carbide Motion build 654 behaves when the BitSetter is disabled and the tool is changed from the probing pin to the etcher, or whether Quick Actions, G53 moves in MDI, and G55 exist in that build. Every Carbide Motion claim is from forum threads of unknown version.",
+   "Nobody found what the drag bit does when a line runs off the lid: the spring extends, the tip drops onto whatever is beside the lid, and it has to climb back over the lid edge on the next stroke. Required drop clearance, how far below lid height the stops must sit, and whether the tip snags or chips on re-entry are all unaddressed. This is the constraint that shaped the brief.",
+   "Nobody measured the lateral force of the drag bit on anodised aluminium or the grip of MacBook rubber feet on MDF, so whether the laptop slides is unknown. The only evidence is a hard-drive platter taped down on a small machine.",
+   "No source on low-profile hold-downs that stay under 0.44 in, and no source on non-marring contact materials (felt, cork, silicone, UHMW) for the faces that touch the laptop. Both are listed as not found by 'device'.",
+   "Nobody found the laptop's real edge geometry: lid corner radius, the rounded side profile and the height at which a stop actually touches it, whether the lid and base are the same outline, foot positions and height, and how the hinge edge differs from the front edge. The brief's 11.97 x 8.46 x 0.44 in has no tolerance and no source in the findings.",
+   "Nobody addressed which MacBook Air generations must fit (the 0.44 in flat body is the M2 and later shape; the older wedge-shaped Air is different), nor 15 inch Airs, nor laptops wearing a case, skin or stickers on the base.",
+   "Nobody found whether point pressure from a spring-loaded stylus on a closed lid can mark or damage the display behind it, or how much the lid flexes. These are students' own computers; this risk has no source at all.",
+   "Nobody addressed how the lid centre is found. Computing it from two edge stops requires trusting the nominal lid dimensions; a self-centring nest does not. Nobody found the Apple logo's position relative to lid centre, which is what the eye will judge the artwork against.",
+   "Nobody found foolproofing specific to this laptop: what physically stops a student loading it rotated 180 degrees. The Carr Lane and Makino advice is generic.",
+   "Nobody found the Innovation Commons' actual humidity and temperature range. The ANSI MDF figure is for a 50 to 80 percent relative humidity swing; an air-conditioned room in Phoenix is far drier and steadier, so the MDF drift numbers may overstate the problem.",
+   "No data on flatness or warp of a 3/4 in MDF plate of roughly 17 x 13 in, on how to store it so it stays flat, on MDF edge wear at a locating face, or on whether sealing reduces swelling. 'material' lists all four as not found.",
+   "Nobody checked vertical clearance: plate thickness plus laptop height plus MC Etcher stick-out against the 5 Pro's Z travel and gantry clearance, or whether Essentials Clamps holding the plate stand taller than the lid and sit inside the toolpath's overtravel.",
+   "The count of 12 Teez-Nutz and 6 Essentials Clamps in the lab is a retailer search snippet, not an inventory. Nobody checked the lab's own inventory sheet.",
+   "Nobody found a school or makerspace source for a setup card that lives with a fixture, for fixture labelling, or for where a shop-made fixture is stored. 'shared' lists these as not found.",
+   "No finding is marked 'own knowledge, no source', but several 'applies_to_our_jig' notes carry unsourced inferences a designer might take as findings: a ribbed-foot laptop will not seal for vacuum, the Nomad is stiffer than the Shapeoko, acrylic is brittle at pin holes when cut in-house, a 13 inch Air is nearly symmetric, and bushed holes survive student use better than bare MDF.",
+   "Quote fidelity. 'principles' says its quotes passed through a summarising model and may be paraphrased, and 'bed' gives a paraphrase as the quote for the G54 to G59 thread. Any of those quoted in the design must be re-read on the page first."
+  ],
+  "load_bearing": [
+   {
+    "id": "c01",
+    "claim": "Carbide 3D publishes no numeric T-slot pitch, slot profile or cutting area for the 5 Pro hybrid table on its spec page; those cells are blank or images only. Do not design to a 'published' pitch; measure the machine.",
+    "source_url": "https://carbide3d.com/shapeoko/shapeoko5pro-specs/",
+    "quote": "T-Slot Spacing (value blank); Machine Travel (value blank); Inductive sensors with Dual Y homing.",
+    "why_it_matters": "If a published pitch does exist, the design can be drawn now; if it does not, every bolt and locator position in the plate waits on a caliper measurement of the lab's bed."
+   },
+   {
+    "id": "c02",
+    "claim": "A Carbide 3D page on the hybrid table (it appears to be Nomad-era text, so confirm for the 5 Pro) says the MDF between T-slots is 3/4 in and stands about 3 mm proud of the slots.",
+    "source_url": "https://carbide3d.com/shapeoko/hybrid-table/",
+    "quote": "We use 3/4\u201d MDF so it will stand proud of the t-slots by approximately 3mm.",
+    "why_it_matters": "This sets the plate's seating plane (the MDF slats, not the aluminium rails) and the 3 mm drop any slot key or bolt must span; if wrong for the 5 Pro the plate rocks or the keys miss."
+   },
+   {
+    "id": "c03",
+    "claim": "BitZero V2 uses a circular bore so tool diameter does not matter for X/Y, comes with 1/4 and 1/8 in probing pins, and needs Carbide Motion 5.14 or higher. The guide offers lower-left corner (X,Y,Z), Z-only, or single-side X or Y probing.",
+    "source_url": "https://guides.carbide3d.com/files/pdf/BitZero_V2_Shapeoko.pdf",
+    "quote": "Uses a circular bore to probe in the X/Y direction so tool diameter doesn\u2019t matter.",
+    "why_it_matters": "The fallback for re-finding the plate's XY each session is a one-cycle corner probe, which only works if the plate carries a square lower-left corner the BitZero can sit on."
+   },
+   {
+    "id": "c04",
+    "claim": "A Carbide 3D staff member (Rob Grzesek) says Carbide Motion can create a Quick Action to save the current program zero; the generated macro is G10 L2 P1 (writes G54).",
+    "source_url": "https://community.carbide3d.com/t/quick-actions-to-set-zero/92999",
+    "quote": "there's a button to create a Quick Action to save the current program zero.",
+    "why_it_matters": "A one-button restore of the jig's zero is what would let a student skip probing; if build 654 lacks it, the plate must carry a probe target instead."
+   },
+   {
+    "id": "c05",
+    "claim": "Homing repeatability on Shapeoko is not perfect in some users' reports, up to roughly half a millimetre, so a saved zero that depends on homing can drift.",
+    "source_url": "https://community.carbide3d.com/t/can-i-avoid-the-zeroing-process-with-a-fence/39624",
+    "quote": "the homing process is not perfectly reproducible. I see variations on the order of about 1/2 mm",
+    "why_it_matters": "This decides whether a mechanically relocated plate plus a stored zero is enough or whether every session needs a probe; it is contradicted by a 0.1 mm report and must be measured on the lab's machine."
+   },
+   {
+    "id": "c06",
+    "claim": "Two dowel pins are the standard way to make a removable fixture return to the same position and rotation; clamps or screws only hold it down.",
+    "source_url": "https://miwicnc.gitbook.io/miwicnc/tooling-and-workshop-setup/alignment-and-setup-aids/dowel-pins",
+    "quote": "two dowel pins ... to define position and rotation",
+    "why_it_matters": "This is the core answer to the teacher's objection: one plate on two pins comes off and goes back square with nothing to true, replacing four separately indexed bars."
+   },
+   {
+    "id": "c07",
+    "claim": "Hole accuracy in the machine sets the limit: a hole bored on a hobby CNC is good to about 0.02-0.03 mm, a plain drilled hole only to about +/-0.75 mm.",
+    "source_url": "https://community.carbide3d.com/t/nomad-work-holding/22009?page=2",
+    "quote": "a hole bored on the Nomad will be within 0.02 or 0.03mm in position and size. A drilled hole might be good enough, if you are +/-0.75mm",
+    "why_it_matters": "It dictates that the locating holes be interpolated on the Shapeoko itself rather than hand-drilled; the figure is from a Nomad, so the Shapeoko's real number is unknown."
+   },
+   {
+    "id": "c08",
+    "claim": "Carr Lane says a diamond (relieved) pin locates in one axis only, avoiding the redundant location that causes binding when a part is loaded onto two pins.",
+    "source_url": "https://www.carrlane.com/engineering-resources/technical-information/manual-workholding/locating-devices/locating-pins",
+    "quote": "Diamond locating pins are relieved to locate in only one axis.",
+    "why_it_matters": "An MDF plate changes length with humidity, so two round pins would bind or loosen; one round pin plus a diamond pin or slot is what lets students drop the plate on all year."
+   },
+   {
+    "id": "c09",
+    "claim": "A maker with an MDF spoilboard carrying bushings on a centreline and matching bushings in each fixture drops fixtures in with two steel pins and keeps machine coordinates after homing.",
+    "source_url": "https://makezine.com/article/workshop/7-cnc-fixturing-tips-small-shop/",
+    "quote": "I just place the fixture on the spoilboard, locate it with two pins, and hold it down with four clamps.",
+    "why_it_matters": "It is the only published precedent matching the whole pattern (bushings in the bed, pins, clamps, stored coordinates), and it assumes permanent bushings in the bed, which this shared machine may not allow."
+   },
+   {
+    "id": "c10",
+    "claim": "On the Shapeoko hybrid table, forum users avoid lining a board to the T-tracks, calling it fussy, and instead screw into filler strips or mill a pocket in a larger board to hold work in place.",
+    "source_url": "https://community.carbide3d.com/t/need-a-strategy-for-making-new-hybrid-table-boards/39812",
+    "quote": "(it was too fussy trying to line up w/ the T-tracks)",
+    "why_it_matters": "If T-slots really are a poor XY reference, a slot-keyed plate repeats the scrapped design's failure and the register must be pins in the slats or a probe."
+   },
+   {
+    "id": "c11",
+    "claim": "Do not use redundant locators: two locators controlling the same degree of freedom over-constrain the part and can damage it or the fixture.",
+    "source_url": "https://www.carrlane.com/engineering-resources/fixture-design-priciples",
+    "quote": "Redundant locators restrict the same degree of freedom more than once.",
+    "why_it_matters": "It rules out a snug four-sided pocket around a student's laptop in favour of two stops on one edge and one on the adjacent edge, which also keeps most of the lid's perimeter clear for lines that run off the edge."
+   },
+   {
+    "id": "c12",
+    "claim": "For a drag engraver, light holding is judged adequate by one maker: tape was enough for a hard-drive platter fixture on a small CNC.",
+    "source_url": "https://softsolder.com/2019/10/07/cnc-3018-pro-hd-and-cd-fixtures/",
+    "quote": "taping a platter in a fixture",
+    "why_it_matters": "The design leans on drag forces being small enough that low stops and friction hold a laptop with no clamp above lid height; if that fails on a 13 inch laptop on rubber feet, the artwork smears across someone's computer."
+   },
+   {
+    "id": "c13",
+    "claim": "Carbide 3D officially recommends disabling the BitSetter with the MC Etcher because the spring compresses; Z is better touched off on the workpiece.",
+    "source_url": "https://community.carbide3d.com/t/mc-etcher-and-bitsetter/90642",
+    "quote": "Officially we recommend disabling the BitSetter.",
+    "why_it_matters": "It means the jig cannot supply Z and every job needs a touch-off on the lid, which shapes the setup card and rules out any jig-referenced depth."
+   },
+   {
+    "id": "c14",
+    "claim": "ANSI A208.2-2016 caps MDF linear expansion between 50% and 80% RH at 0.33% (95th-percentile upper limit). On a 17 in long part that is up to about 0.056 in over a full humid swing, and the standard says shipped MDF may stop conforming after storage.",
+    "source_url": "https://res.cloudinary.com/hdi/image/upload/v1621251940/Suppliers/Guides/CPA_ANSI_MDF_For_Interior_Applications.pdf",
+    "quote": "Linear Expansion (LE) \u2264 0.33%",
+    "why_it_matters": "It bounds how far pin spacing and laptop stops in an MDF plate can drift, which decides whether MDF is acceptable, whether the stops need float, and whether the centre must be referenced from one corner or re-probed."
+   }
+  ]
+ },
+ "verdicts": [
+  {
+   "id": "c01",
+   "verdict": "confirmed on the page",
+   "what_the_page_says": "Text extraction shows \"T-Slot Spacing Center-to-center\" and \"Machine Travel (X) x (Y)\" with no values; \"Inductive sensors with Dual Y homing\" present. Images not inspected, so image-only values are unchecked."
+  },
+  {
+   "id": "c03",
+   "verdict": "confirmed on the page",
+   "what_the_page_says": "\"Uses a circular bore to probe in the X/Y direction so tool diameter doesn't matter.\" Also \"Includes 1/4 and 1/8 probing pins\", \"Carbide Motion 5.14 or higher is required\", lower-left corner (X,Y,Z), Z only, one side X or Y only."
+  },
+  {
+   "id": "c05",
+   "verdict": "confirmed on the page",
+   "what_the_page_says": "\"My experience is that the homing process is not perfectly reproducible. I see variations on the order of about 1/2 mm.\" The claim's 0.1 mm contradicting report was not checked."
+  },
+  {
+   "id": "c07",
+   "verdict": "confirmed on the page",
+   "what_the_page_says": "\"A drilled hole might be good enough, if you are +/-0.75mm, but a hole bored on the Nomad will be within 0.02 or 0.03mm in position and size.\" (Nomad, as the claim notes.)"
+  },
+  {
+   "id": "c09",
+   "verdict": "confirmed on the page",
+   "what_the_page_says": "\"MDF spoilboard... bronze bushings installed along the centerline that receive 1/4 steel dowel pins... Each fixture has matching bushings. I just place the fixture on the spoilboard, locate it with two pins, and hold it down with four clamps.\" Also keeps X/Y coordinates once homed."
+  },
+  {
+   "id": "c11",
+   "verdict": "confirmed on the page",
+   "what_the_page_says": "\"Redundant locators restrict the same degree of freedom more than once.\" The page's wording on over-constraint damage and the laptop-pocket inference were not checked."
+  },
+  {
+   "id": "c13",
+   "verdict": "confirmed on the page",
+   "what_the_page_says": "\"Officially we recommend disabling the BitSetter. Unofficially, if the spring preload is set sufficiently high on the M.C. Etcher that it is not overly compressed by the BitSetter, then yes, it works.\""
+  },
+  {
+   "id": "c02",
+   "verdict": "confirmed on the page",
+   "what_the_page_says": "\"We use 3/4\u201d MDF so it will stand proud of the t-slots by approximately 3mm.\" The page covers the table used in the Shapeoko 4 and Shapeoko Pro and mentions Nomad tubes. It does not name the 5 Pro."
+  },
+  {
+   "id": "c04",
+   "verdict": "confirmed on the page",
+   "what_the_page_says": "Rob Grzesek (Carbide 3D): \"there's a button to create a Quick Action to save the current program zero.\" G10 L2 P1 appears only in another user's post (\"G20 G10 L2 P1 X___ Y___\"), not in Rob's. Build 654 is not mentioned."
+  },
+  {
+   "id": "c06",
+   "verdict": "confirmed on the page",
+   "what_the_page_says": "\"A typical locating setup uses: two dowel pins to define position and rotation; clamps or screws only to hold...\" The sentence is cut off in my text extraction."
+  },
+  {
+   "id": "c08",
+   "verdict": "confirmed on the page",
+   "what_the_page_says": "\"Diamond pins are relieved to act only as radial locators, avoiding the redundant location that causes binding during loading.\" Also: \"Diamond locating pins are relieved to locate in only one axis.\""
+  },
+  {
+   "id": "c10",
+   "verdict": "confirmed on the page",
+   "what_the_page_says": "\"machine the holes first, then screw into matching hardware in the MDF filler strips (it was too fussy trying to line up w/ the T-tracks)\". The same post describes an oversized pocket for holding the work."
+  },
+  {
+   "id": "c12",
+   "verdict": "confirmed on the page",
+   "what_the_page_says": "\"the engraving workflow amounts to homing the CNC 3018 when I turn it on, taping a platter in a fixture, selecting the corresponding WCS, loading a suitable G-Code file\". The page does not explicitly say tape was \"enough\" or discuss drag forces."
+  },
+  {
+   "id": "c14",
+   "verdict": "confirmed on the page",
+   "what_the_page_says": "Table row \"Linear Expansion (LE) \u2264 0.33%\", measured \"between 50% and 80% RH\". Panels \"may not continue to conform to the Standard when\" subject to storage and handling. The 95th percentile (U95%) is defined in the same PDF. The document is a CPA guide, not the ANSI standard itself."
+  }
+ ],
+ "counts": {
+  "angles": 6,
+  "findings": 80,
+  "rechecked": 14
+ },
+ "research": [
+  {
+   "angle": "bed",
+   "findings": [
+    {
+     "claim": "Carbide 3D publishes no numeric T-slot pitch, slot profile or cutting area for the 5 Pro hybrid table on its spec page; those cells are blank or images only. Do not design to a 'published' pitch; measure the machine.",
+     "source_url": "https://carbide3d.com/shapeoko/shapeoko5pro-specs/",
+     "quote": "T-Slot Spacing (value blank); Machine Travel (value blank); Inductive sensors with Dual Y homing.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Every hole or slot position in our jig must come from a caliper measurement of the Innovation Commons bed, not from a vendor drawing."
+    },
+    {
+     "claim": "The spec page lists ballscrew accuracy and homing hardware but no homing repeatability figure.",
+     "source_url": "https://carbide3d.com/shapeoko/shapeoko5pro-specs/",
+     "quote": "Ballscrew Accuracy: +/- 50um per 300mm",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Ballscrew accuracy is not homing repeatability; the jig's XY datum must be probed or tested on our machine rather than trusted to home position."
+    },
+    {
+     "claim": "A Carbide 3D page on the hybrid table (it appears to be Nomad-era text, so confirm for the 5 Pro) says the MDF between T-slots is 3/4 in and stands about 3 mm proud of the slots.",
+     "source_url": "https://carbide3d.com/shapeoko/hybrid-table/",
+     "quote": "We use 3/4\u201d MDF so it will stand proud of the t-slots by approximately 3mm.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "A 3/4 in MDF jig base sits on the same plane as the slats; the T-slot rails are about 3 mm lower, so the base can bridge slots and be clamped or bolted into them."
+    },
+    {
+     "claim": "Carbide 3D staff say the hybrid T-track is specific to the Shapeoko 4, Pro, HDM and 5 Pro, and Teez-Nutz are specific to it.",
+     "source_url": "https://community.carbide3d.com/t/shapeoko-t-track/83340",
+     "quote": "The Hybrid T-track is specific to the Shapeoko 4, Pro, HDM, and 5 Pro machines",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Teez-Nutz is the vendor-intended anchor for anything bolted into our slots; design fasteners around them."
+    },
+    {
+     "claim": "Same thread, staff: a plain square M6 steel nut can substitute in the slot.",
+     "source_url": "https://community.carbide3d.com/t/shapeoko-t-track/83340",
+     "quote": "Usually a square steel M6 nut will fit and work.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "M6 is the thread; cheap spare nuts exist, so a jig can use M6 bolts and the lab never depends on one proprietary part."
+    },
+    {
+     "claim": "Community user gives approximate slot dimensions and M6 nuts, but in a Nomad 3 thread, so not verified for the 5 Pro.",
+     "source_url": "https://community.carbide3d.com/t/shapeoko-pro-xxl-hybrid-table-model/43976",
+     "quote": "The main slot is approximately 17mm wide 10mm high. The slot is approximately 9mm wide and 4mm high and the T nuts are M6.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Treat 17x10 / 9x4 mm as a starting guess only; measure our slot before sizing any key or tab that drops into it."
+    },
+    {
+     "claim": "Carbide 3D's current 5 Pro package includes 12 M6 Teez-Nutz and 6 Essentials Clamps; the one retailer note is a snippet, not a read.",
+     "source_url": "https://www.matterhackers.com/store/l/carbide-3d-shapeoko-5-pro-cnc-router",
+     "quote": "Qty 12, M6 Teez-Nutz T-Nuts; Qty 6, Shapeoko Essentials Clamps (search snippet)",
+     "evidence": "search snippet only",
+     "applies_to_our_jig": "The lab likely already owns about 12 Teez-Nutz and 6 clamps; the jig can reuse them rather than buy hardware."
+    },
+    {
+     "claim": "BitZero V2 uses a circular bore so tool diameter does not matter for X/Y, comes with 1/4 and 1/8 in probing pins, and needs Carbide Motion 5.14 or higher. The guide offers lower-left corner (X,Y,Z), Z-only, or single-side X or Y probing.",
+     "source_url": "https://guides.carbide3d.com/files/pdf/BitZero_V2_Shapeoko.pdf",
+     "quote": "Uses a circular bore to probe in the X/Y direction so tool diameter doesn\u2019t matter.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "A square lower-left corner on the jig lets a student probe job zero in one cycle; the etcher is a spring-loaded drag bit, so swap in the probing pin for probing, not the etcher."
+    },
+    {
+     "claim": "Carbide 3D's BitZero guide makes no numeric accuracy claim; it only says a probing pin avoids flute error.",
+     "source_url": "https://guides.carbide3d.com/files/pdf/BitZero_V2_Shapeoko.pdf",
+     "quote": "A probing pin is consistent all the way around, so no matter how it\u2019s rotated in the router/spindle, it will provide the most accurate results possible.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "We cannot cite a vendor tolerance; the jig's repeatability must be measured by probing a fixed corner repeatedly on our machine."
+    },
+    {
+     "claim": "A forum user says a saved Quick Action position is only as repeatable as the homing switches (user opinion, not staff).",
+     "source_url": "https://community.carbide3d.com/t/how-accurate-is-bitzero-v2/96618",
+     "quote": "will be as accurate as the repeatability of your homing switches.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Saved XY zero cannot replace a physical datum on the jig; re-probe the jig corner each session."
+    },
+    {
+     "claim": "A Carbide 3D staff member (Rob Grzesek) says Carbide Motion can create a Quick Action to save the current program zero; the generated macro is G10 L2 P1 (writes G54).",
+     "source_url": "https://community.carbide3d.com/t/quick-actions-to-set-zero/92999",
+     "quote": "there's a button to create a Quick Action to save the current program zero.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "The jig can have a named Quick Action that restores its zero after a re-seat, but only valid if the jig returns to the same spot on the bed."
+    },
+    {
+     "claim": "Carbide Motion's handling of G54-G59 is unsettled: staff say other work coordinate systems may work but are not guaranteed and should be retested after each update; a user says Carbide Motion does not use them.",
+     "source_url": "https://community.carbide3d.com/t/work-offset-gcode-g54-g55-g56-g57-g58-g59/31493",
+     "quote": "other codes may be usable, but that this isn't guaranteed and should be tested with each update (paraphrase of William Adams, Carbide 3D)",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Do not build the workflow on a G55 jig offset; plan on G54 via probing or a Quick Action, and test G55 only as an optional extra."
+    },
+    {
+     "claim": "Users report returning to a stored point by MDI move in machine coordinates (G53) or by Carbide Motion quick positions; one says Carbide Motion does not support G54-G59 storage.",
+     "source_url": "https://community.carbide3d.com/t/saving-set-zero-position/79793",
+     "quote": "be sure to preface with G53 which specifies the use of machine coordinates.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "A fixed machine-coordinate park position for the jig is possible via G53 in MDI, but is user-reported, not vendor-documented."
+    },
+    {
+     "claim": "BitSetter has no published repeatability number; it measures tool length relative to the zero tool and only works if tools are changed through Carbide Motion (snippet).",
+     "source_url": "https://community.carbide3d.com/t/bitsetter-repeatability/22429",
+     "quote": "offsets vary significantly from a small as .005\" to .015\" (search snippet, user report)",
+     "evidence": "search snippet only",
+     "applies_to_our_jig": "For an etcher with spring travel, Z depth should be set by a jig-referenced test scribe or by probing the lid surface, not trusted to BitSetter alone."
+    }
+   ],
+   "not_found": [
+    "Official numeric T-slot pitch, slot profile and MDF slat width for the 5 Pro hybrid table (spec page values blank; forum threads gave none)",
+    "Official cutting area numbers by machine size (blank on spec page; only retailer snippets with 24.53 in for 2x2)",
+    "Any published Carbide 3D homing repeatability figure",
+    "Any published BitZero V2 or BitSetter accuracy tolerance",
+    "Teez-Nutz product page and shop workholding collection (HTTP 429, not opened)",
+    "Gator Tooth product page or confirmation it fits the hybrid table",
+    "Official docs.carbide3d.com page on Quick Actions or rapid positions (docs.carbide3d.com/hardware/shapeoko/ returned 404; not retried in Chrome)",
+    "Official Carbide 3D statement that Carbide Motion supports or blocks G55-G59, or G28/G30 behavior in the grbl build",
+    "The 321.73 mm / 12 2/3 in slat spacing claim from a search snippet could not be confirmed on the page I fetched (no spacing numbers there)"
+   ]
+  },
+  {
+   "angle": "relocate",
+   "findings": [
+    {
+     "claim": "Two dowel pins are the standard way to make a removable fixture return to the same position and rotation; clamps or screws only hold it down.",
+     "source_url": "https://miwicnc.gitbook.io/miwicnc/tooling-and-workshop-setup/alignment-and-setup-aids/dowel-pins",
+     "source_title": "MIWI CNC: Dowel Pins",
+     "quote": "two dowel pins ... to define position and rotation",
+     "evidence": "read the page",
+     "applies_to_our_jig": "One pinned plate (two pins into the spoilboard or table) replaces four bars that each need truing."
+    },
+    {
+     "claim": "Without provision for precise location, removing and re-inserting a fixture plate shifts it; with two dowel pins a Nomad user says locations can be recovered to about 0.02 mm.",
+     "source_url": "https://community.carbide3d.com/t/nomad-work-holding/22009?page=2",
+     "source_title": "Nomad work holding (Carbide 3D forum)",
+     "quote": "Inserting and removing the fixture plate will shift things unless you have provision for precisely locating it. ... You should be able to pick the locations back up within 0.02mm.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Pin-located return is a forum claim, not a measurement. It depends on hole accuracy; the bores in that thread were machine-bored, not hand-drilled."
+    },
+    {
+     "claim": "Hole accuracy in the machine sets the limit: a hole bored on a hobby CNC is good to about 0.02-0.03 mm, a plain drilled hole only to about +/-0.75 mm.",
+     "source_url": "https://community.carbide3d.com/t/nomad-work-holding/22009?page=2",
+     "source_title": "Nomad work holding (Carbide 3D forum)",
+     "quote": "a hole bored on the Nomad will be within 0.02 or 0.03mm in position and size. A drilled hole might be good enough, if you are +/-0.75mm",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Pin holes should be interpolated or bored on the Shapeoko, not drilled by hand. The Nomad is a stiffer machine, so expect a looser figure on the Shapeoko."
+    },
+    {
+     "claim": "Hobby users who machine pin holes in a wasteboard report fit problems (wobbly, tapered holes) and sometimes tap the pins in.",
+     "source_url": "https://community.carbide3d.com/t/improving-results-when-two-sided-machining-using-locating-pins/27012",
+     "source_title": "Improving results when two sided machining using locating pins",
+     "quote": "I tried peck drilling with a 0.25in and the fit was wobbly.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Cut pin holes undersized and ream or use a finishing pass, and test-fit pins before trusting them. No accuracy number is given in the thread."
+    },
+    {
+     "claim": "One Shapeoko user prefers press-fit brass dowels because slop affects alignment later, and keeps a 2 inch grid of dowel holes in the wasteboard.",
+     "source_url": "https://community.carbide3d.com/t/improving-results-when-two-sided-machining-using-locating-pins/27012",
+     "source_title": "Improving results when two sided machining using locating pins",
+     "quote": "I also rather have a press fit to avoid any slop that could affect alignment later on. ... My wasteboard has a grid on 2\" of these dowel pin holes.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "A pin grid in a sacrificial board is an accepted hobby practice. A press fit suits a permanent pin in the bed; a student-removed fixture wants a slip fit on the fixture side."
+    },
+    {
+     "claim": "Re-finding a pin hole as the XY origin by eye with a dowel in the collet works but is only 'good enough'; the poster blames loose holes, not the method.",
+     "source_url": "https://community.carbide3d.com/t/a-method-to-re-use-re-find-locating-pin-origin/26242",
+     "source_title": "A method to re-use/re-find locating pin origin",
+     "quote": "My wasteboard holes have some wiggle but this has still worked GoodEnough\u2122 for me.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Students should not zero by jogging a dowel and eyeballing the gap. Use BitZero or a probe cycle on a known feature instead."
+    },
+    {
+     "claim": "A maker with an MDF spoilboard carrying bushings on a centreline and matching bushings in each fixture drops fixtures in with two steel pins and keeps machine coordinates after homing.",
+     "source_url": "https://makezine.com/article/workshop/7-cnc-fixturing-tips-small-shop/",
+     "source_title": "7 CNC Fixturing Tips for a Small Shop (Make:)",
+     "quote": "I just place the fixture on the spoilboard, locate it with two pins, and hold it down with four clamps.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Closest published match to our need: pinned location in the bed, then run with stored work offsets. Bushed holes survive repeated student use better than bare MDF."
+    },
+    {
+     "claim": "Fixture plate makers separate the jobs: smooth dowel holes locate, threaded holes fasten. A professional plate specifies hole bores within 0.0004 in, and a vise on three pins returns to the same place without re-tramming.",
+     "source_url": "https://www.xometry.com/resources/machining/complete-guide-to-fixture-plates-tooling-plates-modular-fixtures/",
+     "source_title": "Complete Guide to Fixture Plates (Xometry)",
+     "quote": "We can ensure the vise is installed repeatably in the same location and perfectly trammed very easily.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Separate locating (pins) from clamping (screws). The 0.0004 in figure is a commercial-plate spec and not something a Shapeoko holes will match."
+    },
+    {
+     "claim": "Carr Lane says a diamond (relieved) pin locates in one axis only, avoiding the redundant location that causes binding when a part is loaded onto two pins.",
+     "source_url": "https://www.carrlane.com/engineering-resources/technical-information/manual-workholding/locating-devices/locating-pins",
+     "source_title": "Types of Locating Pins (Carr Lane)",
+     "quote": "Diamond locating pins are relieved to locate in only one axis.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Use one round pin and one diamond pin (or a slot) so a plate can be dropped on by students without binding from small hole-spacing error."
+    },
+    {
+     "claim": "Saunders sells a Shapeoko 5 Pro fixture plate that works only with the T-slotted Hybrid Table; listing gives 1.25 in hole spacing. I could not read the page or its documentation.",
+     "source_url": "https://acceptance.reach.dog/shop/saunders-machine-works/products/shapeoko-5-pro-fixture-tooling-plate",
+     "source_title": "Shapeoko 5 Pro Fixture Tooling Plate (reseller listing)",
+     "quote": "",
+     "evidence": "search snippet only",
+     "applies_to_our_jig": "Commercial precedent for a plate on our table. Hole pattern and mounting details are unverified; a fetch gave a certificate error, then HTTP 410."
+    },
+    {
+     "claim": "On the Shapeoko hybrid table, forum users avoid lining a board to the T-tracks, calling it fussy, and instead screw into filler strips or mill a pocket in a larger board to hold work in place.",
+     "source_url": "https://community.carbide3d.com/t/need-a-strategy-for-making-new-hybrid-table-boards/39812",
+     "source_title": "Need a Strategy for Making New Hybrid Table Boards",
+     "quote": "(it was too fussy trying to line up w/ the T-tracks)",
+     "evidence": "read the page",
+     "applies_to_our_jig": "T-slots alone are a weak registration for XY; the thread gives no T-slot key method. A pocket cut in place is a fixed-location, in-place-machined approach of the kind the scrapped design used."
+    },
+    {
+     "claim": "A Shapeoko spoilboard system using stainless alignment dowels lets the board be removed and reinstalled in the same place.",
+     "source_url": "https://community.carbide3d.com/t/my-spoilboard-system-and-how-it-works/59018",
+     "source_title": "My spoilboard system and how it works",
+     "quote": "I removed the 1/4\" spacer and reinstalled the spoilboard using the alignment dowels",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Dowels in a board that sits on the hybrid table are a documented pattern; the thread mentions an 8x45 mm stainless dowel. No repeatability figure given."
+    },
+    {
+     "claim": "A corner square can be bolted into the top corner of a Shapeoko Pro wasteboard (M6-40 mm screws) as a fixed stop left on the bed.",
+     "source_url": "https://community.carbide3d.com/t/shapeoko-pro-fences-show-and-tell/30251/2",
+     "source_title": "Shapeoko Pro Fences - Show and Tell",
+     "quote": "The square attaches to the three top bolts on the x-axis and the two top bolts on the y-axis.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "A fixed corner stop at the bed corner is a hobby practice, but the post says it sits where the router cannot reach, so it is outside the lid area. Our lid needs to be near the work area."
+    }
+   ],
+   "not_found": [
+    "Saunders Machine Works own documentation for Shapeoko fixture plates: only a reseller listing found, and the page could not be opened (certificate error, then 410)",
+    "Haas Tip of the Day on fixture location: search returned only rotary locating-pin references and no relevant tip; none read",
+    "Mitee-Bite locating pin guides: not searched or read within the time",
+    "Winston Moy or Carbide 3D write-ups on removable fixtures: not found",
+    "Practical Machinist and NYC CNC threads on fixture repeatability: only appeared in search results; not read",
+    "A measured repeatability figure for dowel-pin re-mounting on a Shapeoko (all numbers found are a Nomad forum claim or machine-bore figures)",
+    "Anyone reporting T-slot keys or a T-slot-registered fence as a repeatable XY location on the Shapeoko hybrid table",
+    "Published practice for re-probing a bore, corner or two edges of a fixture with BitZero in Carbide Motion: the BitZero was mentioned only in passing in one thread, not read in detail",
+    "Onefinity and X-Carve removable fixture practice: only an unread Onefinity thread snippet"
+   ]
+  },
+  {
+   "angle": "principles",
+   "findings": [
+    {
+     "claim": "Locating (referencing and repeatability) is the primary job of a locator, and the 3-2-1 method uses six locators to restrict the part. Clamping is a separate, later job that holds an already-located part.",
+     "source_url": "https://www.carrlane.com/engineering-resources/fixture-design-principles/locating-clamping-principles",
+     "quote": "The 3-2-1 locational method is a common approach.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "The laptop needs one primary face (the bed-side), two locators on one edge and one on an adjacent edge, with clamping added only after that, rather than clamps doing the locating. (WebFetch returned a summarizer's quotes; wording may be lightly paraphrased.)"
+    },
+    {
+     "claim": "Carr Lane states the clamp force must be aimed at the locators, so the part is pushed onto its datums rather than away from them.",
+     "source_url": "https://www.carrlane.com/engineering-resources/fixture-design-principles/locating-clamping-principles",
+     "quote": "Always clamp the clamping force directly towards the locators",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Any hold-down on the MacBook must press it into the corner stops (a corner-pushing or spring-biased edge clamp), never merely lift or squeeze it from the side with no stop behind it."
+    },
+    {
+     "claim": "Do not use redundant locators: two locators controlling the same degree of freedom over-constrain the part and can damage it or the fixture.",
+     "source_url": "https://www.carrlane.com/engineering-resources/fixture-design-priciples",
+     "quote": "Redundant locators restrict the same degree of freedom more than once.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Use exactly three contact points on the lid's long edge and short edge (2 + 1) plus the flat support; an aluminium laptop that is slightly out of square should not be forced against four edge stops."
+    },
+    {
+     "claim": "The simplest foolproofing is one or two pins placed so the part can only go in one orientation.",
+     "source_url": "https://www.carrlane.com/engineering-resources/fixture-design-priciples",
+     "quote": "The simplest way to foolproof a workholder is to position one or two pins in a location that ensures correct orientation.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "A 13-inch Air is nearly symmetric (hinge edge vs front edge, lid up vs down); an asymmetric corner stop or a pin at one end makes upside-down or rotated loading impossible for students."
+    },
+    {
+     "claim": "Part guides on a fixture prevent mis-orientation, especially on near-symmetric parts, and also help the operator seat the part ergonomically (Makino calls this poka-yoke).",
+     "source_url": "https://www.makino.com/getmedia/b599ac6a-04a1-4f4e-86c9-c5882e911cae/Production-Fixture-Design-(2021).pdf",
+     "quote": "it's possible they will not always load the part in the correct orientation\u2014especially if the part is generally symmetric.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Beginners loading a symmetric laptop is exactly this failure case; build a lead-in or corner guide so the laptop drops into place by feel. (Read as a downloaded PDF, text extracted with pdftotext.)"
+    },
+    {
+     "claim": "Locators must be kept free of chips and fixtures should shed chips by avoiding flat shelves and using sloped surfaces; Makino also washes locators with coolant.",
+     "source_url": "https://www.makino.com/getmedia/b599ac6a-04a1-4f4e-86c9-c5882e911cae/Production-Fixture-Design-(2021).pdf",
+     "quote": "The primary, secondary, and tertiary locators need to be free of chips for accurate loading of parts.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Our etching makes almost no chips, but MDF dust and aluminium swarf from other jobs on the shared bed will; relieve the locating corners and leave open slots so dust is wiped or blown out, not trapped under the laptop. (Read as a downloaded PDF via pdftotext.)"
+    },
+    {
+     "claim": "Carr Lane advises relieved locators plus drain holes or slots so debris cannot lodge between part and locating face.",
+     "source_url": "https://www.carrlane.com/engineering-resources/fixture-design-principles/locating-clamping-principles",
+     "quote": "Keeping chips from messing up how the workpiece fits in the holder is essential.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Cut a small relief in each inside corner of the pocket or stop so a speck of dust cannot hold the laptop off its datum."
+    },
+    {
+     "claim": "3-2-1 locating establishes three mutually perpendicular datum planes: three points for the primary plane, two for the secondary, one for the tertiary.",
+     "source_url": "https://www.makino.com/getmedia/b599ac6a-04a1-4f4e-86c9-c5882e911cae/Production-Fixture-Design-(2021).pdf",
+     "quote": "Three points are needed to establish the primary plane, two points for the secondary plane, and one point for the tertiary plane.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Pick the lid's long edge as secondary datum (two points, spaced far apart for squareness) and a short edge as tertiary (one point); the jig's centre-of-lid XY is then computed from those two edges. (Read via pdftotext.)"
+    },
+    {
+     "claim": "Clamps should not resist the primary cutting forces; cutting forces should be directed into the locators, and clamps placed at the most rigid points of the part.",
+     "source_url": "https://www.carrlane.com/en-us/engineering-resources/technical-design-information/machining-operations-fixture-layout",
+     "quote": "In all workholders, it is important to direct the cutting forces into the locators.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Drag-etch force is small but lateral; orient the stops so the drag direction pushes the laptop into the stops, not toward the clamp, and keep clamp hardware below lid height."
+    },
+    {
+     "claim": "A fixture should be easy to load and hard to load wrong, and clamp design should minimise motion needed to remove the part (practitioner blog, snippet only).",
+     "source_url": "https://dev.to/beefedai/fixture-jig-design-from-cad-to-shop-floor-518j",
+     "quote": "the fixture should be easy for the operator to load, and difficult for them to load incorrectly.",
+     "evidence": "search snippet only",
+     "applies_to_our_jig": "Aim for a drop-in, one-motion load and unload; this is a secondary blog source and should be confirmed against a primary text before it is cited in the design."
+    },
+    {
+     "claim": "The standard setup-reduction move is a fixed standardised interface: the fixture returns to the same position each time, so work offsets survive the swap, and offsets are stored against each fixture/pallet ID. One pin fixes zero in X and Y.",
+     "source_url": "https://www.fabrico.io/blog/zero-point-clamping-systems/",
+     "quote": "store offsets against each pallet ID",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Make the whole jig one removable plate that seats on a single repeatable bed interface (two dowels or a corner stop into the T-slot table), carry its own printed ID, and keep one stored work-zero for it so nobody re-probes. Vendor blog; wording read through a summarizer."
+    },
+    {
+     "claim": "SMED logic: a standard interface converts internal setup (machine stopped) into external setup (done offline), and one interface size should be shared across machines.",
+     "source_url": "https://www.fabrico.io/blog/zero-point-clamping-systems/",
+     "quote": "the zero-point interface converts internal setup into external setup.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Student loads the laptop onto the jig away from the machine, then drops the loaded plate onto the bed; only the plate-to-bed step happens at the machine."
+    },
+    {
+     "claim": "Commercial zero-point systems are marketed with large setup-time and repeatability numbers, but those come from vendors; the one page read supports only that a fixture moves between machines without accuracy loss.",
+     "source_url": "https://ctemag.com/articles/tips-using-zero-point-clamping-systems/",
+     "quote": "You can move it from the mill to the lathe to the grinder to inspection with no loss of accuracy.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Do not buy a zero-point system on vendor claims; the principle (fixed repeatable interface) is what to copy with MDF and dowels. The source did not cover heights or ID offsets."
+    }
+   ],
+   "not_found": [
+    "Carr Lane Jig and Fixture Handbook full text (only a Scribd copy, unauthorised, not used; Kindle edition not opened)",
+    "Hoffman Jig and Fixture Design text and Machinery's Handbook excerpts (not reached)",
+    "SME material and university course notes on fixture design (not read)",
+    "Misumi locating basics page (HTTP 403); MMS Online workholding principles page (HTTP 403); plain WebFetch only, real Chrome fallback not tried",
+    "A primary source explicitly stating 'locate first, then clamp' as a rule and a source on 'clamps must not lift the part' beyond Carr Lane's drill-lift example",
+    "Primary source on the fixture carrying its own identification and own zero (only vendor blog on pallet IDs)",
+    "Primary source on standardised fixture heights and on minimum part count / no loose pieces",
+    "Note: WebFetch quotes pass through a summarising model, so verbatim wording should be re-checked against the page before citing in the design"
+   ]
+  },
+  {
+   "angle": "device",
+   "findings": [
+    {
+     "claim": "Glowforge's own MacBook guidance says full-body engraving needs a jig for exact alignment and the laptop must be kept parallel to the machine base.",
+     "source_url": "https://community.glowforge.com/t/engraving-your-macbook-pro-silver/23478",
+     "quote": "it becomes more important to use a jig for exact alignment",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Even the laser vendor treats a fixed registration jig plus a level lid as required for edge-to-edge artwork, which matches our need for a repeatable XY location."
+    },
+    {
+     "claim": "Glowforge's guide holds the laptop flat by stacking scrap sheet material under it and tells users to keep it parallel to the base.",
+     "source_url": "https://community.glowforge.com/t/engraving-your-macbook-pro-silver/23478",
+     "quote": "put scraps of Proofgrade\u2122 or other materials under your laptop so that it lays flat",
+     "evidence": "read the page",
+     "applies_to_our_jig": "The common practice is a flat supporting deck under the laptop, not clamping on the lid, so our jig should be a flat deck with edge stops."
+    },
+    {
+     "claim": "A Glowforge moderator-level suggestion for registration is a cut-out jig the laptop drops into, and accurate laptop height is critical to alignment.",
+     "source_url": "https://community.glowforge.com/t/alignment-issues/20264",
+     "quote": "Cut a cardboard jig to put the laptop into.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "A pocket or fence nest sized to the laptop is the standard maker answer; ours needs fences lower than 0.44 in so lines can run off the lid edge."
+    },
+    {
+     "claim": "Rubber feet on the laptop base raise it and change effective height, which matters for focus or Z.",
+     "source_url": "https://community.glowforge.com/t/alignment-issues/20264",
+     "quote": "When put on a crumb tray, those feet will also raise it up higher.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "The feet rest on whatever deck we provide, so the deck should be flat and the lid height should be probed per job rather than assumed."
+    },
+    {
+     "claim": "Laptop lids can be curved or hard to measure, which affects height-dependent alignment.",
+     "source_url": "https://community.glowforge.com/t/alignment-issues/20264",
+     "quote": "This could be difficult on some laptops that may have a curved surface.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Do not assume a perfectly flat lid; the spring-loaded etcher tolerates small variation, so zero Z on the lid by touch-off."
+    },
+    {
+     "claim": "A user levelled a laptop on a laser bed with wedges under it, and MacBook Air users stacked stepped height risers.",
+     "source_url": "https://community.glowforge.com/t/laser-etching-microsoft-surface-laptop/93430",
+     "quote": "I removed the crumbs tray and then used wedges to level the surface to be etched.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Wedges or shims under the laptop base are an accepted way to level the lid; a low-profile deck with adjustable shims could correct a tilted lid."
+    },
+    {
+     "claim": "One MacBook Air engraving failure on a Glowforge was blamed on wrong height setting, not on laptop movement; the user simply set the laptop on stacked material with no fixture.",
+     "source_url": "https://community.glowforge.com/t/macbook-air-etching-snafu/31699",
+     "quote": "Your height is wrong.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Unfixtured placement is common in the laser world because lasers apply no force; our drag bit does push sideways, so our jig needs real stops."
+    },
+    {
+     "claim": "Laser engraving a MacBook damaged the plastic Apple logo and screen through heat, even when masked with foil; masking was recommended in layers.",
+     "source_url": "https://community.glowforge.com/t/macbook-pro-engraving-what-not-to-do/49136",
+     "quote": "it still lets the heat through enough to melt the Apple logo.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Heat is a laser-only hazard; the cold drag bit avoids it, which is a reason to prefer drag engraving, but the lid area near hinge and logo still deserves a no-go note."
+    },
+    {
+     "claim": "Carbide 3D officially recommends disabling the BitSetter with the MC Etcher because the spring compresses; Z is better touched off on the workpiece.",
+     "source_url": "https://community.carbide3d.com/t/mc-etcher-and-bitsetter/90642",
+     "quote": "Officially we recommend disabling the BitSetter.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Our job setup must skip BitSetter for the etcher and set Z by touching the lid, so the jig should not depend on a tool-length measurement."
+    },
+    {
+     "claim": "Drag-bit depth is spring compression, so small variations in surface height are tolerated; one maker zeroed Z at first diamond contact and used 0.5 mm of plunge.",
+     "source_url": "https://brainright.com/diamond-engraving/",
+     "quote": "wasn\u2019t significantly affected by variations in the surface height",
+     "evidence": "read the page",
+     "applies_to_our_jig": "A lid slightly crowned or on uneven feet is workable if the deck is flat within a fraction of a millimetre and we set compression with margin."
+    },
+    {
+     "claim": "The same maker held a thin card for diamond drag engraving with an MDF vacuum fixture sealed with polyurethane and a rubber seal in a groove.",
+     "source_url": "https://brainright.com/diamond-engraving/",
+     "quote": "The vacuum fixture is made from MDF, and I sprayed it with two coats of polyurethane to seal the pores.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Vacuum holds a flat part with nothing above its surface, but a ribbed-foot laptop will not seal well, so it is a poor fit for a closed laptop."
+    },
+    {
+     "claim": "Another Carbide community member's reusable etching jig used a pocket in 1/2 in Starboard, found the part's edges by jogging a bit and recording coordinates, then built the template from those numbers; earlier HDPE pocket and clay molds failed.",
+     "source_url": "https://community.carbide3d.com/t/making-a-mold-to-hold-an-item-for-etching/83417",
+     "quote": "Build a fixture to use those holes and add some support under the blade length.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Locating a fixture by jogging to its edges and recording coordinates is an accepted Carbide workflow, and a plastic deck such as Starboard or HDPE is a proven etching base."
+    },
+    {
+     "claim": "For a drag engraver, light holding is judged adequate by one maker: tape was enough for a hard-drive platter fixture on a small CNC.",
+     "source_url": "https://softsolder.com/2019/10/07/cnc-3018-pro-hd-and-cd-fixtures/",
+     "quote": "taping a platter in a fixture",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Drag engraving puts little side force on the work, so edge fences plus friction or light tape may hold a laptop; this is a small-machine anecdote, not tested on a 13-inch laptop."
+    },
+    {
+     "claim": "Laser job shops keep a jig in a repeatable place using an orientation mark, and seat items in cut-outs.",
+     "source_url": "https://support.epiloglaser.com/?p=17919",
+     "quote": "When you're ready to use the jig place it with the arrow at the top left corner of the table.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "The jig itself needs a single unambiguous way to land on the bed, which is the part our scrapped design failed at."
+    }
+   ],
+   "not_found": [
+    "Epilog laptop-engraving page (epiloglaser.com/how-it-works/applications/laptop-engraving) says nothing about fixturing; only that you set the laptop in the machine and scan the image",
+    "Instructables 15-inch MacBook Pro template page text could not be read (fetch returned title only)",
+    "Trotec acrylic jig page timed out and was not read",
+    "Bowdoin make page on laptop-cover engraving had no setup text",
+    "No Sawmill Creek, r/lasercutting or r/Laserengraving thread on a MacBook or phone jig was found or opened",
+    "No Carbide 3D forum thread on engraving a laptop or phone with the MC Etcher was found; only an etching-jig thread and MC Etcher setup threads",
+    "No source found on non-marring contact materials (felt, cork, silicone, UHMW) for laptops",
+    "No source found on toe clamps, cam clamps or low-profile hold-downs for laptops",
+    "No source found on finding a lid centre or logo for registration; Glowforge says it does not yet recognise MacBooks by camera",
+    "No source on rotary or drag engraving of anodised aluminium devices by commercial shops",
+    "The MacBook rubber-foot flatness points come from forum comments and search snippets only; Apple feet height tolerance was not found"
+   ]
+  },
+  {
+   "angle": "shared",
+   "findings": [
+    {
+     "claim": "A Carbide 3D forum regular (William Adams) uses Carbide Motion's rapid position points as origins for jigs and fixtures, and for some fixtures records an offset on the fixture itself, then uses MDI to move there and set zero.",
+     "source_url": "https://community.carbide3d.com/t/multiple-x-y-0-0-presets/13898",
+     "quote": "For a couple of my fixtures I\u2019ll record on the fixture an offset from a particular coordinate.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Our jig can carry its zero as a printed or engraved machine coordinate on the fixture, so a student types one MDI move instead of probing."
+    },
+    {
+     "claim": "Carbide Motion has no per-jig saved zero; a user complained that switching jigs means re-zeroing each time and wanted each jig's (0,0) stored as a preset.",
+     "source_url": "https://community.carbide3d.com/t/multiple-x-y-0-0-presets/13898",
+     "quote": "a somewhat time consuming process to rezero each time I need to switch to another jig.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "We cannot count on Carbide Motion remembering the jig's zero; the jig must make the zero findable by geometry (a fixed location or probe target), not by software memory."
+    },
+    {
+     "claim": "A Shapeoko user solved repeatable placement with a fence at the machine's SW rapid position, so stock sits in the same place every job; this works only as far as homing is repeatable.",
+     "source_url": "https://community.carbide3d.com/t/can-i-avoid-the-zeroing-process-with-a-fence/39624",
+     "quote": "I wanted to do the same, so I set up a fence at the SW rapid position.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "A single located fixture can have a fixed, known spot on the bed so zero is a constant, not a per-session search."
+    },
+    {
+     "claim": "Homing repeatability on Shapeoko is not perfect in some users' reports, up to roughly half a millimetre, so a saved zero that depends on homing can drift.",
+     "source_url": "https://community.carbide3d.com/t/can-i-avoid-the-zeroing-process-with-a-fence/39624",
+     "quote": "the homing process is not perfectly reproducible. I see variations on the order of about 1/2 mm",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Do not rely on homing alone for a lid-centre zero; include a probe target on the jig (BitZero) so each session re-finds XY, or accept ~0.5 mm error for etching."
+    },
+    {
+     "claim": "Other Shapeoko users report homing within about 0.1 mm or 0.001 in, and many users set zero once and never again; reports disagree, so the spread is machine-specific and should be measured on ours.",
+     "source_url": "https://community.carbide3d.com/t/lining-up-a-logo-in-same-spot/71761",
+     "quote": "I see up to +/- 0.1mm difference in the homing position.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Measure our Shapeoko 5 Pro's homing repeatability with a dial indicator before deciding whether a stored zero is trustworthy."
+    },
+    {
+     "claim": "A hobbyist shop makes fixtures repeatable by locating them with two dowel pins in bronze bushings along the spoilboard centreline, each fixture carrying matching bushings, then clamping down; this means the fixture's position is known exactly.",
+     "source_url": "https://makezine.com/?p=510957",
+     "quote": "I just place the fixture on the spoilboard, locate it with two pins, and hold it down with four clamps.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "One MDF jig that drops onto two fixed pins (or bed T-slot-keyed locators) is a one-minute swap and needs no re-machining or truing."
+    },
+    {
+     "claim": "Library and makerspace SOPs require users to remove everything from the bed and return hardware to its place when finished, and to redo XY zero whenever material moves.",
+     "source_url": "https://research.ppld.org/cnc/machineguide",
+     "quote": "If you change or move the material, you must redo the X and Y zeroing.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "A fixture that registers mechanically on every placement turns the 'redo zero' rule into a non-event for novices."
+    },
+    {
+     "claim": "Same library guide: end-of-day cleanup is to remove material and return screws and clamps to their proper place.",
+     "source_url": "https://research.ppld.org/cnc/machineguide",
+     "quote": "Return screws and clamps to their proper place.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "The jig's own fasteners should be few, captive or tethered, and have a labelled home so none are lost between classes."
+    },
+    {
+     "claim": "University and fab lab SOPs make a clear bed a pre-run checklist item (UT Austin, Waag Fab Lab checklist) and Harvard requires users to remove parts and clean up afterwards.",
+     "source_url": "https://cloud.wikis.utexas.edu/wiki/spaces/SOAdigitech/pages/75237739/How+to+use+the+CNC+Router",
+     "quote": "Clear the CNC bed off to ensure no collisions occur",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Our setup card should open with 'bed clear, jig fits its marked spot' and close with 'jig off, bed clear', matching standard shop practice."
+    },
+    {
+     "claim": "Harvard GSD's shared CNC SOP tells users to take parts and off-cuts away promptly and has no storage in the room.",
+     "source_url": "https://fablab.gsd.harvard.edu/standard-operating-procedure-sop/cnc-router",
+     "quote": "take away all completed parts and the off-cuts promptly after the job is complete.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Shop-made fixtures need a designated off-machine home (labelled rack or hook), since the shop will not give it floor space by default."
+    },
+    {
+     "claim": "Harvard's SOP requires a dry run with a Z shift to verify program, stock and origin before cutting.",
+     "source_url": "https://fablab.gsd.harvard.edu/standard-operating-procedure-sop/cnc-router",
+     "quote": "Start a dry run using a Z Shift, if possible, to verify selected program, stock, and origin.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "For an etcher with spindle off, an air-pass above the lid outline is a cheap novice mistake-proof step to put on the setup card."
+    },
+    {
+     "claim": "Mistake-proofing literature: physical keying beats instruction; asymmetric features let a part load only one way, and fixtures should avoid symmetry where orientation matters.",
+     "source_url": "https://www.machinedesign.com/archive/poka-yoke-designs-make-assemblies-mistakeproof",
+     "quote": "Avoid symmetry when a particular orientation is critical.",
+     "evidence": "search snippet only",
+     "applies_to_our_jig": "Make the jig fit the bed in only one orientation (asymmetric pin or notch spacing) and the laptop seat only one way."
+    },
+    {
+     "claim": "Carbide Motion reportedly uses G54 internally and does not support G55-G59 for user fixture offsets, so multi-fixture offset tables are not a reliable route on this controller.",
+     "source_url": "https://community.carbide3d.com/t/work-offset-gcode-g54-g55-g56-g57-g58-g59/31493",
+     "quote": "CM doesn't support G55-59.",
+     "evidence": "search snippet only",
+     "applies_to_our_jig": "Plan on one fixed jig position and physical zero, not a G55 per-fixture offset; verify against Carbide Motion build 654 before relying on this."
+    }
+   ],
+   "not_found": [
+    "Any MIT, Stanford PRL, Olin or Georgia Tech Invention Studio page on fixture storage, labelling, or bolted-down fixtures on a CNC router (searched, none surfaced; not opened)",
+    "Higher Education Makerspaces Initiative (ISAM) papers on shared-machine fixtures (not searched in time)",
+    "Any K-12 or school-shop source on a setup card that lives with a fixture",
+    "Any documented account of what goes wrong when a shop leaves shop-made fixtures bolted to the bed (no source found)",
+    "Sacrificial versus permanent parts guidance for school fixtures (no shop source found)",
+    "Penn State Abington Shapeoko SOP PDF: fetch redirected and was not re-fetched, so unread",
+    "Carbide 3D forum work-offset thread (G54-G59) read only as a search snippet, not the page",
+    "Machine Design poka-yoke article read only as a search snippet",
+    "Fab Academy checklist page read: it covers bed-clear but has no zeroing or after-job section"
+   ]
+  },
+  {
+   "angle": "material",
+   "findings": [
+    {
+     "claim": "ANSI A208.2-2016 caps MDF linear expansion between 50% and 80% RH at 0.33% (95th-percentile upper limit). On a 17 in long part that is up to about 0.056 in over a full humid swing, and the standard says shipped MDF may stop conforming after storage.",
+     "source_url": "https://res.cloudinary.com/hdi/image/upload/v1621251940/Suppliers/Guides/CPA_ANSI_MDF_For_Interior_Applications.pdf",
+     "source_title": "ANSI A208.2-2016 MDF for Interior Applications (CPA), hosted copy",
+     "quote": "Linear Expansion (LE) \u2264 0.33%",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Edge-to-edge locating dimensions in MDF can drift by tens of thousandths of an inch with season, so the laptop pocket should be sized with float or the jig should be re-zeroed per job (probe), not trusted as an absolute dimension."
+    },
+    {
+     "claim": "The same standard says MDF properties are only guaranteed at shipment; after environmental exposure and storage it may no longer meet the spec. A reused, stored fixture is outside the standard's guarantee.",
+     "source_url": "https://res.cloudinary.com/hdi/image/upload/v1621251940/Suppliers/Guides/CPA_ANSI_MDF_For_Interior_Applications.pdf",
+     "source_title": "ANSI A208.2-2016 MDF for Interior Applications (CPA), hosted copy",
+     "quote": "After shipment from the manufacturer, MDF that has been subjected to varying conditions of environment, storage, handling, or manufacture, may not continue to conform to the Standard",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Do not treat catalog MDF numbers as the as-stored behaviour of a jig on a shelf in a Phoenix makerspace; design for drift."
+    },
+    {
+     "claim": "ANSI Table 1 gives minimum screw-holding for grade 130 MDF of 222 lb face and 177 lb edge. Edge holding is about 80% of face, and the test uses a 1/8 in pilot at least 3/4 in deep. Edge screw-holding is only tested on panels 5/8 in or thicker, so 3/4 in qualifies.",
+     "source_url": "https://res.cloudinary.com/hdi/image/upload/v1621251940/Suppliers/Guides/CPA_ANSI_MDF_For_Interior_Applications.pdf",
+     "source_title": "ANSI A208.2-2016 MDF for Interior Applications (CPA), hosted copy",
+     "quote": "130 ... 988 (222) ... 787 (177)",
+     "evidence": "read the page",
+     "applies_to_our_jig": "A first-time static screw in a 3/4 in MDF edge holds hundreds of pounds; the failure mode is repeated cycling, not static pull-out (see the Carbide 3D thread finding)."
+    },
+    {
+     "claim": "Wood Handbook Table 12-6 (data from Suchsland et al. 1979) lists commercial MDF at density 0.71 to 0.95 g/cm3 with edge screw holding 252 to 405 lb and face 326 to 509 lb. Edge holding is consistently about 80% of face.",
+     "source_url": "https://research.fs.usda.gov/download/treesearch/37420.pdf",
+     "source_title": "USDA FPL Wood Handbook GTR-190, Chapter 12 Wood-Based Composite Materials",
+     "quote": "Table 12\u20136. Selected properties of medium-density fiberboard products ... Screw-holding edge ... 117 (257) ... face 148 (326)",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Independent confirmation that MDF edge screws are adequate for static loads; no figure here covers repeated insertion."
+    },
+    {
+     "claim": "The Composite Panel Association says swelling of particleboard and MDF from humidity is not fully reversible on re-drying. A jig that has been through a wet episode stays larger.",
+     "source_url": "https://www.compositepanel.org/wp-content/uploads/23-CPA-0043_Print_Technical-Bulletin_2_DimensionalStability_F.pdf",
+     "source_title": "CPA Technical Bulletin 2: Dimensional Stability",
+     "quote": "it is not reversible (i.e. not fully recovered upon re-drying to the initial equilibrium moisture content)",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Humidity damage to an MDF jig is a one-way ratchet, so a sealed or non-hygroscopic jig body is worth the cost, and the jig needs a check dimension that students can verify."
+    },
+    {
+     "claim": "CPA's comparison chart for a 40% to 85% RH change shows PB/MDF about 0.25% linear expansion, plywood about 0.15% (a second value printed beside plywood reads 0.05%; the chart layout is ambiguous), lumber about 2% across the grain. I could not cleanly tie each number to its bar, so treat the plywood figure as approximate.",
+     "source_url": "https://www.compositepanel.org/wp-content/uploads/23-CPA-0043_Print_Technical-Bulletin_2_DimensionalStability_F.pdf",
+     "source_title": "CPA Technical Bulletin 2: Dimensional Stability",
+     "quote": "Expansion Comparison Showing change in relative humidity from 40% to 85%. PB/MDF 0.25% Plywood ... Lumber 2%",
+     "evidence": "read the page",
+     "applies_to_our_jig": "By the industry's own figures MDF in-plane movement is small (about 0.04 in over 17 in) but non-zero; plywood is roughly equal or better, so Baltic birch gives little in-plane advantage and the real MDF weakness is thickness swell and edges."
+    },
+    {
+     "claim": "A 2002 forum post gives one MDF brand as 0.3% length/width and 5% thickness change from 30% to 90% RH. Another poster recalls linear expansion of 0.2 to 0.5%. This is anecdotal, brand-specific, and from 2002.",
+     "source_url": "https://finewoodworking.com/forum/mdf-expansion-rate",
+     "source_title": "Fine Woodworking forum: Does anybody have a value for MDF's expansion rate with humidity?",
+     "quote": "Length & width : 0.3% from 30-90% RH ... Thickness :5% from 30-90%RH",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Thickness is the sensitive axis: a 3/4 in MDF jig could grow roughly 0.04 in thick in humid storage, which matters for the lid-edge height rule and any step the laptop sits on."
+    },
+    {
+     "claim": "ANSI A208.2 allows standard MDF up to 11% thickness swell after 24 hours submerged (panels over 15 mm), and the MR10 moisture-resistant designation halves that to 5.5%.",
+     "source_url": "https://res.cloudinary.com/hdi/image/upload/v1621251940/Suppliers/Guides/CPA_ANSI_MDF_For_Interior_Applications.pdf",
+     "source_title": "ANSI A208.2-2016 MDF for Interior Applications (CPA), hosted copy",
+     "quote": "MR10 MDF that meets the reduced thickness swell criteria ... TS \u2264 50% of the TS requirement ... >15mm 11%",
+     "evidence": "read the page",
+     "applies_to_our_jig": "If MDF is kept, order MR-grade (MR10 or better) as the cheapest dimensional-stability upgrade."
+    },
+    {
+     "claim": "Makers seal MDF with shellac or other finish for fixture use. This source is about vacuum fixtures (air-tightness), not dimensional stability, so it does not show sealing reduces swelling.",
+     "source_url": "https://makezine.com/article/workshop/7-cnc-fixturing-tips-small-shop/",
+     "source_title": "Make: 7 CNC Fixturing Tips for a Small Shop",
+     "quote": "MDF also works surprisingly well if you seal all its surfaces with a few coats of shellac or other wood finish.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Sealing all faces and edges including inside pockets is a common practice, but I found no measured data on how much it cuts swelling; treat it as cheap insurance."
+    },
+    {
+     "claim": "A Carbide 3D forum thread on repeated-use fixtures warns against MDF for a fixture that sees cycled loading, recommends acrylic or aluminium, and reports a MDF jig's screw threads loosening after about 60 cuts. Practitioner opinion, not test data.",
+     "source_url": "https://community.carbide3d.com/t/workholding-help-milling-a-finished-product/7273",
+     "source_title": "Carbide 3D Community: Workholding help, milling a finished product",
+     "quote": "On my jig after about 60 cuts the screw threads started loosening.",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Direct evidence against bare screws cycled in MDF; use a metal insert or machine screw into a threaded insert, or a different body material, for anything students loosen and tighten."
+    },
+    {
+     "claim": "The same thread says dowel holes should be drilled about 0.02 mm undersize for a light press fit, pins need deep engagement, and holes should be chamfered so the surface stays flat near the pin. Acrylic is said to take press-fit dowels well.",
+     "source_url": "https://community.carbide3d.com/t/workholding-help-milling-a-finished-product/7273",
+     "source_title": "Carbide 3D Community: Workholding help, milling a finished product",
+     "quote": "takes press fit dowel pins like a champ",
+     "evidence": "read the page",
+     "applies_to_our_jig": "If the jig registers on pins in the table, the pin-hole material and depth matter more than the body's gross stability."
+    },
+    {
+     "claim": "Cast acrylic data sheet: water absorption 0.4% (24 h, 1/8 in specimen) and linear thermal expansion 3 to 5 x 10^-5 in/in/\u00b0F. Over 17 in a 20\u00b0F swing gives roughly 0.017 in at the high end, comparable to MDF humidity movement, so acrylic is not dimensionally better.",
+     "source_url": "https://www.plasticsintl.com/media/tnnnhext/acrylic-cast-data-sheet.pdf",
+     "source_title": "Plastics International cast acrylic data sheet",
+     "quote": "Water Absorption, 24hrs, 1/8\u201d ASTM D570 0.4 ... Coefficient of Linear Thermal Expansion ASTM D696 in/in/\u00b0F 3 - 5 x 10",
+     "evidence": "read the page",
+     "applies_to_our_jig": "Acrylic is stiff, dimensionally steady against humidity and takes pins, but is brittle at pin holes and edges when cut in-house; evaluate before choosing it."
+    },
+    {
+     "claim": "HDPE and UHMW expand thermally about 6 to 11 x 10^-5 in/in/\u00b0F (about 2 to 3 times acrylic), with water absorption 0.1% or less. Over 17 in and 20\u00b0F that is up to about 0.037 in. Figures are from search-result summaries; the vendor pages returned a bot check or a PDF that could not be read, so this is a snippet-level finding.",
+     "source_url": "https://www.curbellplastics.com/Research-Solutions/Plastic-Properties/HDPE-vs-UHMW",
+     "source_title": "Curbell Plastics: HDPE vs. UHMW (not opened; bot check)",
+     "quote": "not retrieved",
+     "evidence": "search snippet only",
+     "applies_to_our_jig": "Polyolefins ignore humidity but move with temperature, so a plastic jig in an unconditioned shop trades one drift for another; verify on the vendor sheet before relying on this."
+    }
+   ],
+   "not_found": [
+    "Wood Handbook table giving MDF linear expansion for 50 to 90% RH: chapter 12 text had only strength tables, not dimensional change.",
+    "Measured benefit of shellac or other sealers on MDF thickness swell (only vendor blogs and patents seen, no controlled test)",
+    "Edge wear or abrasion data for MDF locating edges, and any practitioner source on facing MDF with hardwood, UHMW or aluminium strips",
+    "Plywood and Baltic birch coefficients from APA TT-028 (page opened but figures are in a download I did not open) and from the Wood Handbook",
+    "Phenolic (Garolite XX) water absorption and expansion with units clear; a distributor listing gave 0.0125 with no units",
+    "Curbell and Protolabs HDPE/UHMW pages were blocked or unreadable; HDPE/UHMW numbers rest on search summaries",
+    "Flatness or warp data for a 3/4 in MDF sheet over about 17 x 13 in",
+    "Machined or engraved label durability in MDF, plywood, HDPE, phenolic and acrylic",
+    "Sawmill Creek, Woodweb and CNCZone threads on MDF jig longevity (not reached in time)",
+    "Insert pull-out or cycle-life data for threaded inserts in MDF edges (only Rockler and Woodsmith qualitative comparisons seen in snippets, not opened)"
+   ]
+  }
+ ]
+}
