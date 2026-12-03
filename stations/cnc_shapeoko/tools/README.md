@@ -4,6 +4,12 @@ Canonical, editable list lives in the Google Sheet "CNC Station – Tool List v1
 `tool_list.csv` and `tool_list_add.csv` here are point-in-time snapshots of the Sheet's TRAY and ADD tabs, committed for the build123d tray generator to read.
 Regenerate by exporting the Sheet's TRAY tab (File > Download > CSV) over `tool_list.csv`, and the ADD tab over `tool_list_add.csv` — never hand-edit these snapshots, with one exception: `capture_ingest.py` upserts the row it just captured, and the same row lands in the Sheet through the CAPTURE tab, so the two stay in step. The ADD tab's subtotal rows (blank id) are dropped from the snapshot.
 
+## Pick the cutter from this library before writing a toolpath (2026-12-03)
+
+`python3 tools/pick_cutter.py --depth <deepest cut, in> [--dia 0.25] [--kind flat|compression|ball|vee]` lists every cutter on hand that can make the cut, best first, with the feeds library rows that exist for it. `--vee` lists the V-bits. It reads `tool_list.csv` (what the shop owns) and `cutter_geometry.csv` (cutting length, flutes, direction, upcut length, V angle, each with its source and the date it was read). A cutter without a geometry row prints as UNKNOWN: read the maker's page and add the row. Carbide 3D's shop answers a plain fetch with a bot check; it loads in headed Chrome through Playwright.
+
+Rule: no generator names a cutter as a constant without this having been run for the real stock thickness. A cut deeper than the flutes puts the plain shank in the kerf. The case that made the rule: a 0.777 in through-cut in 3/4 MDF written for the #251 (0.750 in flutes) while two 46170-K compression bits (0.875 in) were in the drawer.
+
 ## Drawer inserts and capture (capture spec v3, 2026-09-04; inserts 2026-09-25)
 
 **Drawer inserts (ruled 2026-09-25; the foam trays and `parts/trays.py` are retired).** Jared, when the foam trays overflowed D2 and D3: "all the cutters need to be oriented by kind and oriented standing up. and we need to learn from the way that carbide 3d has built their holders ... we have too much goofy shit going on." The research, both red teams and the design are at notes.aaand.space/cnc-drawer-inserts.html.

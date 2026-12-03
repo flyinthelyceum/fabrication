@@ -1,0 +1,16 @@
+id,kind,cut_d_mm,cut_len_mm,flutes,direction,upcut_len_mm,angle_deg,source,verified
+T016,ball,3.175,12.7,2,,,,shop.carbide3d.com/products/101-125-ball-cutter,2026-12-03
+T017,flat,3.175,12.7,2,,,,shop.carbide3d.com/products/102-125-end-mill-cutter,2026-12-03
+T018,flat,6.35,19.05,3,,,,shop.carbide3d.com/products/201-25-end-mill-cutter,2026-12-03
+T020,ball,6.35,19.05,2,,,,shop.carbide3d.com/products/202-25-ball-cutter,2026-12-03
+T021,flat,6.35,19.05,2,down,,,shop.carbide3d.com/products/251-25-downcut-flat-cutter (flute count from the fixture README),2026-12-03
+T022,vee,12.7,,2,,,90,shop.carbide3d.com/products/301-v-bit-cutter-90,2026-12-03
+T023,vee,12.7,,2,,,60,shop.carbide3d.com/products/302-v-bit-cutter-60,2026-12-03
+T024,surfacing,25.4,9.9,,,,,shop.carbide3d.com/products/mcflycutter,2026-12-03
+T072,compression,6.35,22.225,2,compression,7,,Amana spec as quoted by toolcraftworks.com and forgecrafttools.com listings: 1/4 x 7/8 cutting height x B1 7 mm x 2-1/2 OAL,2026-12-03
+T073,flat,6.35,19.05,2,down,,,tool_list.csv note 2026-10-07 (generalcuttingtools.com and amanatool.com),2026-10-07
+T074,o-flute,6.35,15.875,1,down,,,tool_list.csv note 2026-10-07,2026-10-07
+T075,flat,3.175,12.7,2,down,,,tool_list.csv note 2026-10-07,2026-10-07
+T076,flat,3.175,12.7,2,down,,,tool_list.csv note 2026-10-07,2026-10-07
+T077,ball,3.175,12.7,2,up,,,tool_list.csv note 2026-10-07,2026-10-07
+T079,drag,0,,,,,,tool_list.csv note 2026-10-07: MC Etcher diamond drag bits one 90 deg and one 120 deg; spindle off,2026-10-07
