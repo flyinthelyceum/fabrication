@@ -7,7 +7,7 @@ T017,#102 .125in Flat Endmill,D1,cutter,3.175,3.175,38.1,,,,1,CATALOG,,,,FLAT,bo
 T018,#201 .25in Flat Endmill,D1,cutter,6.35,6.35,63.5,,,,3,CATALOG,qty 3: starter-pack 2 + the machine's stock #201 (T019 merged 2026-09-11),,,FLAT,bore,,active,
 T019,#201 Flat Endmill (machine stock cutter),D1,cutter,,6.35,,,,,1,MEASURE,,,,,,,struck,merged into T018 (same #201; qty there is 3) 2026-09-11
 T020,#202 .25in Ball Endmill,D1,cutter,6.35,6.35,63.5,,,,1,CATALOG,,,,BALL,bore,,active,
-T021,#251 .25in Downcut Flat Endmill,D1,cutter,6.35,6.35,63.5,,,,1,CATALOG,,,,SHEET,bore,,active,
+T021,#251 .25in Downcut Flat Endmill,D1,cutter,6.35,6.35,63.5,,,,1,CATALOG,,,,SHEET,bore,,active,"dims verified 2026-12-03 from shop.carbide3d.com/products/251-25-downcut-flat-cutter: 0.250 shank, 0.250 flute dia, 0.750 in cutting length, 2.500 in overall, down-cut"
 T022,#301 .50in 90-degree V-bit,D1,cutter,6.35,12.7,50.8,,,,1,CATALOG,,,,V,bore,,active,
 T023,#302 .50in 60-degree V-bit,D1,cutter,6.35,12.7,50.8,,,,1,CATALOG,,,,V,bore,,active,
 T024,McFly Surfacing Cutter (1/4in shank),D1,cutter,6.35,25.4,47,,,,1,CATALOG,"stands on its shank at the FLAT strip's end, 35 pitch. oal photo-derived 2026-09-03, +/-5%; bore comes off the nominal 6.35 shank.",,,FLAT,bore,,active,
