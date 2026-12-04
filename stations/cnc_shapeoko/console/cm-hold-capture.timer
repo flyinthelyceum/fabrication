@@ -1,0 +1,9 @@
+[Unit]
+Description=Check once a minute for a Carbide Motion feed hold that has lasted 5 minutes
+
+[Timer]
+OnCalendar=minutely
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

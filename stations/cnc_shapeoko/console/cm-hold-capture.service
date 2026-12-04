@@ -1,0 +1,9 @@
+# Installed on cnc-station-02 at /etc/systemd/system/. Source: flyinthelyceum/fabrication,
+# stations/cnc_shapeoko/console/. See cm-hold-capture.sh for why.
+[Unit]
+Description=Record what Carbide Motion is doing when a feed hold lasts 5 minutes
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/cm-hold-capture.sh
+TimeoutStartSec=150
