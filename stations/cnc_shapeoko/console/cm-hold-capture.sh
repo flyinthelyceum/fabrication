@@ -64,6 +64,16 @@ GS=$(pgrep -u jared -x gnome-shell | head -1)
 if [ -n "$GS" ]; then
   export $(tr '\0' '\n' < /proc/"$GS"/environ | grep -E '^(DISPLAY|XAUTHORITY)=' | xargs)
   timeout 20 xwd -root -silent -out "$D/screen.xwd" 2> "$D/xwd.err"
+  # the display: is the link up, is the screen powered, and is the graphics chip still drawing frames
+  # (its interrupt count should climb between the two readings while anything on screen changes)
+  {
+    timeout 10 xrandr --prop | grep -E ' connected|link-status|\*'
+    timeout 5 xset q | grep -A3 'DPMS'
+    for c in /sys/class/drm/card*-*; do [ "$(cat "$c/status")" = connected ] && echo "$(basename "$c") dpms=$(cat "$c/dpms")"; done
+    echo "i915 interrupts: $(awk '/i915/ {s=0; for (i=2;i<=NF;i++) if ($i ~ /^[0-9]+$/) s+=$i; print s}' /proc/interrupts)"; sleep 3
+    echo "i915 interrupts 3 s later: $(awk '/i915/ {s=0; for (i=2;i<=NF;i++) if ($i ~ /^[0-9]+$/) s+=$i; print s}' /proc/interrupts)"
+    dmesg | tail -15
+  } > "$D/display.txt" 2>&1
   {
     echo "== active window"; timeout 10 xprop -root _NET_ACTIVE_WINDOW
     echo "== stacking, bottom to top"; timeout 10 xprop -root _NET_CLIENT_LIST_STACKING
@@ -73,7 +83,15 @@ if [ -n "$GS" ]; then
     timeout 10 xinput list
     # 20 seconds of listening: any mouse or key event that reaches the desktop is counted. A count
     # above zero while the app ignores clicks means input is arriving and the app is the fault.
+    # The same 20 seconds, read twice: what the mouse sends the kernel, and what reaches the desktop.
+    # Kernel bytes with no desktop events = the X server is not taking input. Neither, while someone
+    # moves the mouse = the mouse or its USB port. (12-03: Jared found the pointer would not move.)
+    M=$(ls /dev/input/by-id/*-event-mouse 2>/dev/null | head -1)
+    [ -n "$M" ] && { timeout 20 cat "$M" 2>/dev/null | wc -c > "$D/.mousebytes" & }
     echo "== input events reaching the desktop in 20 s: $(timeout 20 xinput test-xi2 --root 2>/dev/null | grep -c '^EVENT')"
+    wait
+    echo "== bytes the mouse sent the kernel in the same 20 s: $(cat "$D/.mousebytes" 2>/dev/null) (device ${M:-not found})"
+    rm -f "$D/.mousebytes"
   } > "$D/input.txt" 2>&1
 fi
 
