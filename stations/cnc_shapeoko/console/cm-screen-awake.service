@@ -1,0 +1,12 @@
+[Unit]
+Description=Keep the CNC station monitor on while Carbide Motion runs a job
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/cm-screen-awake.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target
