@@ -52,7 +52,7 @@ BREW_PY = "/opt/homebrew/bin/python3"
 EXTRAS = os.path.join(HOME, ".claude/state/brief-extras.md")
 COURSES = {"4962": "AI Frontiers", "4951": "3D Studio 1", "5074": "3D Studio 2", "5067": "Art & Technology",
            "4936": "Computer Coding Studio"}
-CODE_V = 17                      # bump to redo every job's enrichment
+CODE_V = 18                      # bump to redo every job's enrichment
 IN = 25.4
 FAR = 1.5                       # a feed or depth this many times the library's is "far outside"
 JOB_ID = re.compile(r"^\d{8}-\d{6}-[0-9a-z]{1,8}$")      # the only shape of ID that may reach a file name
@@ -536,7 +536,8 @@ def enrich(job, students, lib, profile_now, totals, with_trace=True):
                    "alarms": b.get("alarms") or [], "zeroing": fold_zeroing(b.get("zeroing") or []),
                    "measurements": [{"at": hm(m["t"]), "t": m["t"], "z": m["z"]} for m in b.get("measurements") or []],
                    "loads": [hm(t) for t in b.get("loads") or []],
-                   "sticks": [{"at": hm(s["t"]), "mount": s.get("mount"), "usb_serial": s.get("usb_serial")} for s in b.get("sticks") or []]}
+                   "sticks": [{"at": hm(s["t"]) if local(s["t"]).date() == local(job["start"]).date() else local(s["t"]).strftime("%a %-d %b %H:%M"),
+                               "mount": s.get("mount"), "usb_serial": s.get("usb_serial")} for s in (b.get("sticks") or [])[-1:]]}
 
     # the file, and how sure
     facts, g = (file_facts(path, name) if path else (None, None))
@@ -647,6 +648,8 @@ def enrich(job, students, lib, profile_now, totals, with_trace=True):
     reached = (job["max_ln"] + (1 if g else 0)) if job.get("max_ln") is not None else None
     e["progress"] = round(min(1.0, reached / float(total)), 3) if total and reached is not None else None
     e["reached_line"] = reached
+    for h in e["holds"]:
+        h["line"] = (h["ln"] + (1 if g else 0)) if h.get("ln") is not None else None
     done = job["outcome"] == "ran_to_end" or (job["outcome"] == "ended_unmarked" and total and (job.get("max_ln") or 0) >= total - 3)
     if done and job["outcome"] != "ran_to_end":
         e["outcome_text"] = "reached the last line"

@@ -21,7 +21,8 @@ Carbide Motion logs to the user journal, about five status lines a second while 
 - State: `Idle Run Hold:n Jog Home Alarm Door:n Check`. `MPos` is machine position in mm.
   `FS:` is feed in mm/min and commanded spindle speed. `Ov:` is the three overrides.
 - **`Ln:` appears only while a program is running.** Jogging also reports `Run`, without `Ln:`.
-  So a job is a stretch of status lines that carry `Ln:`, not a stretch of `Run`.
+  So a job is a stretch of status lines that carry `Ln:`, not a stretch of `Run`. `Ln:` counts
+  from 0: `Ln:n` is line n + 1 of a G-code file.
 - One line per finished command: `finishCommand() -> gc_motion`, `gc_comment`, `gc_spindle`,
   `gc_tool` (a tool change), `gc_bitsetter`, `gc_apply_reference_tool`, `gc_program_end`.
 - Probing prints `[PRB:x,y,z:1]`. The last one before `gc_bitsetter` is the measured tool
@@ -63,9 +64,13 @@ Checks, done on the Mini, never taken on trust:
   journal printed at load can be compared with the tools the file names. That is "named at
   load, not verifiable from content".
 
-How sure, in the record's own words: `verified` (both records agree and the content fits),
-`named` (both records agree, content cannot be checked), `one record`, `candidate` (backfill:
-the list keeps only the first and last load time of each file), `unidentified`.
+How sure, in the record's own words: `verified` (the content fits the machine's own trace),
+`named` (both records agree and the journal logged the load; content cannot be checked),
+`one record` (one of the two, which is all a backfilled job can have: the recent-files list
+keeps each file's first and last load time), `candidate` (backfill: files whose first and last
+load times bracket the job), `unidentified`. A file chosen with no load line after it is never
+a job's file. A load line that neither record names makes the job unidentified, never the
+previous file.
 
 ## What is recorded
 
@@ -107,18 +112,29 @@ timetable, compute the flags, write one page of data. The page is served by the 
 at `/board/cnc`, on Jared's devices only (the station itself is on the tailnet and is not one
 of them).
 
-Flags: stopped before the end; alarm; a hold over five minutes or with the spindle on; tool
-length changed after a stop, or a tool change left open; feed, plunge or depth per pass far
-over the feeds library for the tool and material the file names (no material named is
-"unknown", not a flag); run outside any class or club time; the same file run again after a
-stop.
+Flags come in two kinds, so that red on the page means something went wrong.
+
+- Went wrong (red): stopped before the end; alarm; a pause over five minutes, or of a minute
+  or more with the spindle on (a pause in this build is a bare feed hold, so every pause in a
+  spindle job has the spindle on; the short ones are listed on the job's page and not
+  flagged); tool length changed within two hours after a stop; a tool change left open, or a
+  job ended while waiting at a prompt; feed, plunge or depth per pass more than 1.5 times the
+  feeds library for the tool and material the file names (no material named is "unknown", not
+  a flag).
+- Context (noted, never red): run outside any class or club time (any overlap with a period
+  counts, ten minutes either side); the same file run again after a stop; a stick pulled
+  mid-job.
+
+The Mini treats the station's directory as untrusted: it copies regular files only, checks
+every job ID against a fixed pattern before the ID reaches a file name, never follows a
+symlink, bounds every reader, and ends its own run after twenty minutes.
 
 ## Failure modes
 
 | What happens | What the record shows |
 |---|---|
-| Journal rotates | Nothing lost: the follower holds its cursor. If the cursor is gone, it resumes by time and marks the open job `gap`. |
-| Service restarts mid-job | Resumes from the saved cursor and state; the trace file is truncated to the saved length. |
+| Journal rotates | Nothing lost: the follower holds its cursor. journalctl does not refuse a cursor the journal has dropped (it starts at the oldest line left), so a jump of more than 15 minutes on resume closes any open job, marked partial. |
+| Service restarts mid-job | Resumes from the saved cursor and state; the trace file is truncated to the saved length; a trace already packed is never rewritten. A file loaded while the service was down is read from the two records before any journal line is replayed. |
 | Application restarts mid-job | Job closed `app_closed`. |
 | Two files loaded, one run | The later confirmed load is the job's file; the earlier is in `loads.jsonl` as loaded, not run. |
 | Same file run twice without reloading | Second job carries the same load, marked `reused`. |
