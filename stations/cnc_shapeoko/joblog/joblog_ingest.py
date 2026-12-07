@@ -852,7 +852,9 @@ def brief_line(db, today):
         return head + ", none flagged."
     parts = []
     for e in flagged[:4]:
-        nm = e["file"]["name"] or "unidentified file"
+        # a file name is a student's text and this line is later read by the brief's language model:
+        # keep plain characters only, and keep it short
+        nm = re.sub(r"[^A-Za-z0-9 ._()+-]", "_", e["file"]["name"] or "")[:48].strip() or "unidentified file"
         parts.append("%s%s %s: %s" % ((local(e["start"]).strftime("%a ") if len(span) > 1 else ""), e["start_hm"], nm,
                                       "; ".join(f["text"] for f in e["flags"][:2])))
     more = "" if len(flagged) <= 4 else " (+%d more)" % (len(flagged) - 4)
