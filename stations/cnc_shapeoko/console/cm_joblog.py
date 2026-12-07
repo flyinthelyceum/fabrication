@@ -456,12 +456,14 @@ class Capture:
         self.zero = {}             # job id -> the stored work zero read when the job opened
         self.tr_file = None
         self.tr_id = None
+        self.tr_done = None        # a job whose finished trace is on disk and must not be rewritten
         self.cursor = None
         self.n_jobs = 0
-        self.last_meas_z = None
 
     # -- segmenter callbacks
     def _trace(self, job_id, row):
+        if job_id == self.tr_done:
+            return                               # this job's trace was already written out before a restart
         if self.tr_id != job_id:
             self._trace_close(None)
             self.tr_id = job_id
@@ -500,8 +502,6 @@ class Capture:
             append_line(os.path.join(self.out, "jobs.jsonl"), dict(rec, amend=True))
 
     def _job(self, rec):
-        for m in (rec["before"].get("measurements") or []) + (rec.get("measurements") or []):
-            self.last_meas_z = m["z"]
         rec["zero"] = self.zero.pop(rec["id"], None)
         rec["file_load"] = self.loads.for_job(rec["start"], rec["id"])
         rec["source"] = self.source
@@ -541,10 +541,19 @@ class Capture:
         self.zero = st.get("zero") or {}
         if st.get("trace_id"):
             raw = os.path.join(self.out, "trace", st["trace_id"] + ".csv")
+            off = st.get("trace_off") or 0
             try:
-                with open(raw, "a") as f:
-                    f.truncate(st.get("trace_off") or 0)
-                self.tr_id, self.tr_file = st["trace_id"], open(raw, "a")
+                if os.path.exists(raw + ".gz"):
+                    # the job finished and its trace was packed after this state was saved: the
+                    # journal will replay its ending, and the finished trace must stay as it is
+                    self.tr_done = st["trace_id"]
+                    if os.path.exists(raw):
+                        os.unlink(raw)
+                else:
+                    if os.path.exists(raw) and os.path.getsize(raw) >= off:
+                        with open(raw, "r+") as f:
+                            f.truncate(off)              # drop the points written after the save; they come again
+                    self.tr_id, self.tr_file = st["trace_id"], open(raw, "a")
             except OSError:
                 pass
         self.cursor = st.get("cursor")

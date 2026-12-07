@@ -236,7 +236,7 @@ def read_trace(path):
     rows = []
     op = gzip.open if path.endswith(".gz") else open
     with op(path, "rt", errors="replace") as f:
-        for r in csv.reader(f):
+        for r in csv.reader(line.replace("\0", "") for line in f):
             if len(r) < 8:
                 continue
             try:

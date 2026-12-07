@@ -222,6 +222,37 @@ class Loads(unittest.TestCase):
         self.assertEqual(len(rows), j[0]["trace_n"])                   # no point written twice
 
 
+    def test_killed_between_writing_a_job_and_saving_state(self):
+        b, c = self.b, Clock()
+        p = b.file("crash.nc", "G0 X1\n")
+        c.st("Idle", n=2)
+        b.feed(c)
+        b.choose(p, c.t)
+        c.cm(LOAD, dt=0.5).st("Idle", n=3).st("Run", ln=5, feed=900, rpm=12000, n=30)
+        b.feed(c)
+        b.cap.checkpoint()                                            # state says: job open
+        t_saved = c.t
+        c.st("Run", ln=35, feed=900, rpm=12000, x=-40, n=10).cmd("gc_program_end").st("Idle", n=2)
+        b.feed(c)                                                     # job written, trace packed ... then killed
+        first = b.jobs()
+        self.assertEqual(len(first), 1)
+        with gzip.open(os.path.join(b.out, "trace", first[0]["id"] + ".csv.gz"), "rt") as f:
+            whole = f.read()
+        new = cm_joblog.Capture(b.out, cm_joblog.LiveLoads, profile=None, global_json=b.gj, xbel=b.xb)
+        self.assertIsNotNone(new.restore())
+        b.cap = new
+        c2 = Clock()
+        c2.t = t_saved                                                # the journal replays from the saved position
+        c2.st("Run", ln=35, feed=900, rpm=12000, x=-40, n=10).cmd("gc_program_end").st("Idle", n=2)
+        b.feed(c2)
+        again = b.jobs()
+        self.assertEqual([j["id"] for j in again], [first[0]["id"]] * 2)   # written twice, same ID: the Mini keeps one
+        self.assertEqual(again[1]["max_ln"], first[0]["max_ln"])
+        with gzip.open(os.path.join(b.out, "trace", first[0]["id"] + ".csv.gz"), "rt") as f:
+            self.assertEqual(f.read(), whole)                         # the finished trace was not rewritten
+        self.assertFalse(os.path.exists(os.path.join(b.out, "trace", first[0]["id"] + ".csv")))
+
+
 class Replay(unittest.TestCase):
     def test_the_etch_segment_through_the_capture_names_its_file(self):
         d = tempfile.mkdtemp(prefix="cmjl-")
