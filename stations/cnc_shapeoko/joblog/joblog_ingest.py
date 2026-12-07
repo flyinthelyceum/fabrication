@@ -51,7 +51,7 @@ BREW_PY = "/opt/homebrew/bin/python3"
 EXTRAS = os.path.join(HOME, ".claude/state/brief-extras.md")
 COURSES = {"4962": "AI Frontiers", "4951": "3D Studio 1", "5074": "3D Studio 2", "5067": "Art & Technology",
            "4936": "Computer Coding Studio"}
-CODE_V = 10                      # bump to redo every job's enrichment
+CODE_V = 14                      # bump to redo every job's enrichment
 IN = 25.4
 FAR = 1.5                       # a feed or depth this many times the library's is "far outside"
 HOLD_FLAG_S = 300
@@ -59,6 +59,8 @@ HOLD_SPINDLE_S = 60             # a pause with the spindle on is flagged from th
 GRACE_S = 600                   # a job this close to a class period counts as in it (passing time, setting up)
 TOOL_AFTER_S = 2 * 3600         # a tool reading counts as "after the stop" only this soon after it
 TOOL_DELTA = 0.3                # mm: a BitSetter reading that moves this much is a different length
+CLASS_NAMES = {"Industrial Arts": "3D Studio 1", "Advanced Industrial Arts": "3D Studio 2",
+               "Art and Technology": "Art & Technology"}     # the calendar's titles -> the names used everywhere else
 CLUB = re.compile(r"\b(club|robotics|makers?|innovation commons|open (shop|lab|studio))\b", re.I)
 
 OUTCOME = {"ran_to_end": "ran to the end", "stopped_on_screen": "stopped on screen",
@@ -230,7 +232,8 @@ def when_of(t, t_end=None):
     for kind in ("class", "club"):
         inside = [e for e in ev if e["kind"] == kind and e["start"] < hi and lo < e["end"]]
         if inside:
-            titles = " + ".join(sorted(set(e["title"] for e in inside)))
+            names = sorted(set(CLASS_NAMES.get(e["title"], e["title"]) for e in inside))
+            titles = "3D Studio 1 + 2" if names == ["3D Studio 1", "3D Studio 2"] else " + ".join(names)
             return {"kind": kind, "text": "%s, %s to %s" % (titles, inside[0]["start"], inside[0]["end"]),
                     "titles": titles, "in_session": True}
     classes = [e for e in ev if e["kind"] == "class"]
@@ -245,9 +248,9 @@ def when_of(t, t_end=None):
     last = max(before, key=lambda e: e["end"]) if before else None
     first = min(after, key=lambda e: e["start"]) if after else None
     if last and (not first or mins(last["end"], clock) <= mins(clock, first["start"])):
-        txt = "%s after %s ended" % (dur(mins(last["end"], clock) * 60), last["title"])
+        txt = "%s after %s ended" % (dur(mins(last["end"], clock) * 60), CLASS_NAMES.get(last["title"], last["title"]))
     else:
-        txt = "%s before %s" % (dur(mins(clock, first["start"]) * 60), first["title"])
+        txt = "%s before %s" % (dur(mins(clock, first["start"]) * 60), CLASS_NAMES.get(first["title"], first["title"]))
     return {"kind": "outside", "text": "outside class time: " + txt, "in_session": False, "school_day": True}
 
 
@@ -314,41 +317,50 @@ GENERIC = set("home jared gcode media downloads documents desktop macbook etch f
               "flattening flatten strat yoyo engrave drag patch region left right pre mcfly prototype workbench".split())
 
 
-def who_evidence(fl, facts, when, students):
+def who_evidence(fl, facts, when, students, before=None, start=None):
     """A list of {what, strength}. Strength: strong lead, lead, weak. Never a statement of who."""
     ev = []
     path = (fl or {}).get("path") or ""
     name = (fl or {}).get("name") or ""
     if path:
         folder = os.path.basename(os.path.dirname(path))
-        squashed = re.sub(r"[^a-z]", "", (folder + " " + os.path.splitext(name)[0]).lower())
+        sq_file = re.sub(r"[^a-z]", "", os.path.splitext(name)[0].lower())
+        sq_folder = re.sub(r"[^a-z]", "", folder.lower())
         hits = {}
         for s in students:
             for part, kind in ((s["last"], "last"), (s["first"], "first")):
                 p = re.sub(r"[^a-z]", "", part.lower())
-                if len(p) >= 4 and p not in GENERIC and p in squashed:
-                    hits.setdefault((p, kind), set()).add((s["name"], s["course"], s["section"]))
-        for (p, kind), who in sorted(hits.items(), key=lambda kv: (kv[0][1] != "last", len(kv[1]))):
+                if len(p) >= 4 and p not in GENERIC:
+                    for where, sq in (("file", sq_file), ("folder", sq_folder)):
+                        if p in sq:
+                            hits.setdefault((p, kind, where), set()).add((s["name"], s["course"], s["section"]))
+                            break
+        for (p, kind, where), who in sorted(hits.items(), key=lambda kv: (kv[0][1] != "last", len(kv[1]))):
             people = sorted(who)
             names = sorted(set(w[0] for w in people))
             if len(names) == 1:
                 courses = ", ".join(sorted(set((w[1] + (" " + w[2].split(" ")[0] if w[2] else "")).strip() for w in people)))
-                ev.append({"what": "the %s contains \u201c%s\u201d, the %s name of one student on the rosters: %s (%s)"
-                                   % ("folder or file name", p, kind, names[0], courses),
-                           "strength": "strong lead" if kind == "last" else "lead", "name": names[0]})
+                ev.append({"what": "the %s name contains \u201c%s\u201d, the %s name of one student on the rosters: %s (%s). It says whose part it is, not who pressed start"
+                                   % (where, p, kind, names[0], courses),
+                           "strength": "strong lead" if kind == "last" else "lead", "name": names[0], "where": where})
             else:
-                ev.append({"what": "the file name contains \u201c%s\u201d, a %s name shared by %d students on the rosters (%s)"
-                                   % (p, kind, len(names), ", ".join(names[:4]) + (" and others" if len(names) > 4 else "")),
+                ev.append({"what": "the %s name contains \u201c%s\u201d, a %s name shared by %d students on the rosters (%s)"
+                                   % (where, p, kind, len(names), ", ".join(names[:4]) + (" and others" if len(names) > 4 else "")),
                            "strength": "weak"})
         if path.startswith("/home/jared/gcode/") or path.startswith("/home/jared/Downloads/"):
             ev.append({"what": "the file sat in %s on the station's own disk, where programs staged from the Mini or downloaded at the console live"
                                % ("~/gcode" if "/gcode/" in path else "~/Downloads"), "strength": "weak"})
     dev = ((fl or {}).get("file") or {}).get("device")
     if dev:
-        ev.append({"what": "loaded from a USB stick: label %s, volume %s, serial %s" % (dev.get("label") or "none", dev.get("uuid") or "?", dev.get("serial") or "?"),
+        ev.append({"what": "loaded from USB stick %s (label %s, serial %s)" % (dev.get("uuid") or "?", dev.get("label") or "none", dev.get("serial") or "?"),
                    "strength": "weak"})
     elif path.startswith("/media/"):
-        ev.append({"what": "loaded from a USB stick mounted at %s" % os.path.dirname(path), "strength": "weak"})
+        parts = path.split("/")
+        ev.append({"what": "loaded from USB stick %s" % (parts[3] if len(parts) > 3 else "?"), "strength": "weak"})
+    elif not path and before and start:
+        for st in (before.get("sticks") or [])[-1:]:
+            ev.append({"what": "USB stick %s went in %s before the start" % (os.path.basename(st.get("mount") or "") or "?", dur(start - st["t"])),
+                       "strength": "weak"})
     if facts:
         if facts.get("author"):
             ev.append({"what": "the file's own author field: %s" % facts["author"][:80], "strength": "lead"})
@@ -446,6 +458,18 @@ def feed_check(facts, lib):
 
 
 # ---- 3: one job --------------------------------------------------------------------------------
+def fold_zeroing(zs):
+    """Probing a corner logs several lines a minute: one entry per kind per minute, with a count."""
+    out = []
+    for z in zs:
+        at = hm(z["t"])
+        if out and out[-1]["at"] == at and out[-1]["kind"] == z["kind"]:
+            out[-1]["n"] += 1
+        else:
+            out.append({"at": at, "kind": z["kind"], "n": 1})
+    return out
+
+
 def src_dir(job):
     return os.path.join(STATION, "backfill") if job.get("source") == "backfill" else STATION
 
@@ -494,7 +518,7 @@ def enrich(job, students, lib, profile_now, totals):
     b = job.get("before") or {}
     e["before"] = {"gap_s": (job["start"] - b["since"]) if b.get("since") else None, "app_start": b.get("app_start"),
                    "homing": len(b.get("homing") or []), "jog_s": round(b.get("jog_s") or 0), "idle_spindle_s": round(b.get("idle_spindle_s") or 0),
-                   "alarms": b.get("alarms") or [], "zeroing": [{"at": hm(z["t"]), "kind": z["kind"]} for z in b.get("zeroing") or []],
+                   "alarms": b.get("alarms") or [], "zeroing": fold_zeroing(b.get("zeroing") or []),
                    "measurements": [{"at": hm(m["t"]), "t": m["t"], "z": m["z"]} for m in b.get("measurements") or []],
                    "loads": [hm(t) for t in b.get("loads") or []],
                    "sticks": [{"at": hm(s["t"]), "mount": s.get("mount"), "usb_serial": s.get("usb_serial")} for s in b.get("sticks") or []]}
@@ -524,7 +548,7 @@ def enrich(job, students, lib, profile_now, totals):
             notes.append("Carbide Motion's own setting and the recent-files list both named it, and the journal logged the load")
             strength = "named"
         else:
-            notes.append("named by %s only" % " and ".join(s.replace("_", " ") for s in file["sources"]) + ("" if fl.get("confirmed") else "; the journal logged no load line"))
+            notes.append("name taken from %s alone" % " and ".join(s.replace("_", " ") for s in file["sources"]) + ("" if fl.get("confirmed") else "; the journal logged no load line"))
             strength = "one record"
         if f.get("missing"):
             notes.append("the file was gone before a copy could be taken (the stick had left); the name is all there is")
@@ -563,7 +587,7 @@ def enrich(job, students, lib, profile_now, totals):
                 notes.append("the moves fit in plan, but only with a work zero %.1f mm from the stored one in Z: a file of the same shape at another depth"
                              % (abs(fitres["zero"][2] - zero["z"]) if zero and zero.get("z") is not None and fitres["zero"][2] is not None else 0))
                 strength = "conflict"
-            elif fitres["share"] < 0.3 and fitres["n"] >= 100:
+            elif fitres["share"] < 0.3 and fitres["n"] >= 300:
                 notes.append("the logged positions do not follow this copy (%d%% of %d samples fit): the file was changed after it was loaded, or the check cannot read this program"
                              % (round(fitres["share"] * 100), fitres["n"]))
                 strength = "conflict"
@@ -583,9 +607,11 @@ def enrich(job, students, lib, profile_now, totals):
                              % (", ".join("#%d" % n for n in logged), ", ".join("#%s" % n for n in named_tools)))
                 strength = "conflict"
     file["strength"] = strength
-    file["strength_text"] = {"verified": "verified against the machine's own trace", "named": "named at load; content not checkable",
-                             "one record": "one record only", "candidate": "candidates only", "unidentified": "unidentified",
+    file["strength_text"] = {"verified": "verified against the machine's own trace", "named": "named at load; no content to check it against",
+                             "one record": "named by one record only", "candidate": "not named; candidates only", "unidentified": "unidentified",
                              "conflict": "name and content disagree"}[strength]
+    file["strength_short"] = {"verified": None, "named": None, "one record": "name unverified", "candidate": None, "unidentified": None,
+                              "conflict": "name and content disagree"}[strength]
     file["notes"] = notes
     e["file"] = file
     e["facts"] = None
@@ -617,7 +643,8 @@ def enrich(job, students, lib, profile_now, totals):
         e["z_zero_source"] = zero["source"]
         if job.get("z_min") is not None:
             e["deepest_mm"] = round(job["z_min"] - zero["z"], 2)
-    elif facts and facts["kind"] == "c2d" and facts.get("retract_mm") and tp is not None:
+    elif facts and facts["kind"] == "c2d" and facts.get("retract_mm") and tp is not None \
+            and job.get("z_min") is not None and job["z_min"] < tp - facts["retract_mm"] - 0.05:
         z0 = tp - facts["retract_mm"]
         cut_below = z0 + 0.02
         e["z_zero_source"] = "the travel height in the trace less the file's retract height"
@@ -659,12 +686,12 @@ def enrich(job, students, lib, profile_now, totals):
     if facts:
         material = facts.get("material")
         if facts["kind"] == "c2d":
-            tools = [("#%s, %.3g mm" % (t["number"], t["diameter_mm"])) if t.get("diameter_mm") else "#%s" % t["number"] for t in facts["tools"]]
+            tools = [("#%s (%.4g mm)" % (t["number"], t["diameter_mm"])) if t.get("diameter_mm") else "#%s" % t["number"] for t in facts["tools"]]
             if facts.get("stock"):
                 s = facts["stock"]
                 stock = "%.4g x %.4g x %.3g in" % (s["x_mm"] / IN, s["y_mm"] / IN, s["z_mm"] / IN)
         else:
-            tools = [t["text"][:40] for t in facts["tools"]][:3]
+            tools = [tool_words(t) for t in facts["tools"]][:3]
             stock = facts.get("stock")
     elif fl.get("tools"):
         tools = ["#%d" % t[0] for t in fl["tools"]]        # the number Carbide Motion printed at load
@@ -675,9 +702,20 @@ def enrich(job, students, lib, profile_now, totals):
     e["feed_text"] = "%d mm/min (%.0f in/min)" % (cut_feed, cut_feed / IN) if cut_feed else None
 
     e["when"] = when_of(job["start"], job["end"])
-    e["who"] = who_evidence(fl, facts, e["when"], students)
+    e["who"] = who_evidence(fl, facts, e["when"], students, b, job["start"])
     e["feed_check"] = feed_check(facts, lib)
     return e
+
+
+def tool_words(t):
+    """A tool comment in a few plain words: "(T1 D=6.35 CR=0 - ZMIN=-18.3 - flat end mill)" -> "6.35 mm flat end mill"."""
+    txt = t.get("text") or ""
+    tail = txt.split(" - ")[-1].strip() if " - " in txt else ""
+    if t.get("diameter_mm") and tail and not re.search(r"[=:]", tail):
+        return "%.4g mm %s" % (t["diameter_mm"], tail[:30])
+    if t.get("diameter_mm"):
+        return "%.4g mm cutter" % t["diameter_mm"]
+    return txt if len(txt) <= 32 else txt[:31].rstrip() + "\u2026"
 
 
 def flags_for(e):
@@ -687,21 +725,36 @@ def flags_for(e):
         if e.get("max_ln"):
             at = " at line %d" % e["reached_line"] + (" of %d (%d%%)" % (e["total_ln"], round(100 * e["progress"])) if e.get("total_ln") and e.get("progress") is not None else "")
         if e["outcome"] in ("alarm", "limit_or_door") and e.get("alarm_code"):
-            fl.append({"code": "alarm", "text": "alarm %d (%s)%s" % (e["alarm_code"], e["detail"] or "no text", at)})
+            fl.append({"code": "alarm", "text": "alarm %d (%s)%s" % (e["alarm_code"], e["detail"] or "no text", at), "is_outcome": True})
         else:
-            fl.append({"code": "stopped", "text": "%s%s" % (e["outcome_text"], at)})
+            fl.append({"code": "stopped", "text": "%s%s" % (e["outcome_text"], at), "is_outcome": True})
     for h in e["holds"]:
         if h["s"] >= HOLD_FLAG_S:
-            fl.append({"code": "hold", "text": "held %s from %s%s" % (h["length"], h["at"], ", spindle on at %d rpm" % h["rpm"] if h["spindle_on"] else "")})
+            fl.append({"code": "hold", "text": "paused %s from %s%s" % (h["length"], h["at"], ", spindle on at {:,} rpm".format(h["rpm"]) if h["spindle_on"] else "")})
+            h["flagged"] = True
         elif h["spindle_on"] and h["s"] >= HOLD_SPINDLE_S:
             fl.append({"code": "hold_spindle", "text": "paused %s at %s with the spindle on" % (h["length"], h["at"])})
+            h["flagged"] = True
     if e["tool_change_open"]:
         fl.append({"code": "tool_open", "text": "a tool change was started and never finished"})
     for o in e["feed_check"]["over"]:
         fl.append({"code": "feeds", "text": o})
+    for t in e.get("sticks_out") or []:
+        fl.append({"code": "stick_out", "text": "USB stick pulled mid-job at %s" % hm(t)})
     if e["when"].get("in_session") is False:
         fl.append({"code": "outside", "text": e["when"]["text"]})
     return fl
+
+
+CONTEXT = ("outside", "rerun", "stick_out")     # worth noting, not something that went wrong: never red
+
+
+def tier(e):
+    """Mark each flag hard or context, and the job flagged only if something went wrong."""
+    for f in e["flags"]:
+        f["tier"] = "context" if f["code"] in CONTEXT else "hard"
+    e["flagged"] = any(f["tier"] == "hard" for f in e["flags"])
+    e["noted"] = bool(e["flags"]) and not e["flagged"]
 
 
 def cross_flags(jobs):
@@ -805,6 +858,8 @@ def ingest():
         e["flags"] = flags_for(e)
         out.append(e)
     cross_flags(out)
+    for e in out:
+        tier(e)
     days = {}
     for ev in events:
         if not ev.get("t"):
@@ -827,7 +882,7 @@ def ingest():
     hb = read_json(os.path.join(STATION, "heartbeat"))
     opened = read_json(os.path.join(STATION, "open.json"))
     db = {"generated_at": time.time(), "jobs": out[::-1], "days": days, "heartbeat": hb, "open": opened,
-          "first_job": out[0]["start"] if out else None, "counts": {"jobs": len(out), "flagged": sum(1 for e in out if e["flags"])}}
+          "first_job": out[0]["start"] if out else None, "counts": {"jobs": len(out), "flagged": sum(1 for e in out if e["flagged"]), "noted": sum(1 for e in out if e["noted"])}}
     write_json(os.path.join(DB, "jobs.json"), db)
     return db
 
@@ -845,20 +900,27 @@ def brief_line(db, today):
     jobs = sorted([e for e in db["jobs"] if e["day"] in want], key=lambda e: e["start"])
     if not jobs:
         return None
-    flagged = [e for e in jobs if e["flags"]]
+    flagged = [e for e in jobs if e.get("flagged")]
+    noted = [e for e in jobs if e.get("noted")]
     label = (span[0].strftime("%a %-d") if len(span) == 1 else "%s to %s" % (span[-1].strftime("%a %-d"), span[0].strftime("%a %-d")))
     head = "Shapeoko %s: %d job%s" % (label, len(jobs), "" if len(jobs) == 1 else "s")
-    if not flagged:
-        return head + ", none flagged."
-    parts = []
-    for e in flagged[:4]:
+
+    def nm(e):
         # a file name is a student's text and this line is later read by the brief's language model:
         # keep plain characters only, and keep it short
-        nm = re.sub(r"[^A-Za-z0-9 ._()+-]", "_", e["file"]["name"] or "")[:48].strip() or "unidentified file"
-        parts.append("%s%s %s: %s" % ((local(e["start"]).strftime("%a ") if len(span) > 1 else ""), e["start_hm"], nm,
-                                      "; ".join(f["text"] for f in e["flags"][:2])))
+        return re.sub(r"[^A-Za-z0-9 ._()+-]", "_", e["file"]["name"] or "")[:48].strip() or "unidentified file"
+
+    def at(e):
+        return (local(e["start"]).strftime("%a ") if len(span) > 1 else "") + e["start_hm"]
+    tail = ""
+    if noted:
+        tail = " Also noted: " + "; ".join("%s %s (%s)" % (at(e), nm(e), ", ".join(f["text"] for f in e["flags"][:2])) for e in noted[:3]) \
+               + ("; +%d more" % (len(noted) - 3) if len(noted) > 3 else "") + "."
+    if not flagged:
+        return head + ", none flagged." + tail + (" https://labnode-mini.tail1b58cb.ts.net:8443/board/cnc" if noted else "")
+    parts = ["%s %s: %s" % (at(e), nm(e), "; ".join(f["text"] for f in e["flags"] if f["tier"] == "hard")[:220]) for e in flagged[:4]]
     more = "" if len(flagged) <= 4 else " (+%d more)" % (len(flagged) - 4)
-    return "%s, %d flagged. %s%s. https://labnode-mini.tail1b58cb.ts.net:8443/board/cnc" % (head, len(flagged), " | ".join(parts), more)
+    return "%s, %d flagged. %s%s.%s https://labnode-mini.tail1b58cb.ts.net:8443/board/cnc" % (head, len(flagged), " | ".join(parts), more, tail)
 
 
 def put_extras(tag, line):
