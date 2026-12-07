@@ -56,6 +56,7 @@ def parse_gcode(text, max_lines=2000000):
         if not code.strip() or code.lstrip().startswith("%"):
             continue
         words = [(w.upper(), float(v)) for w, v in WORD.findall(code)]
+        words = [(w, v) for w, v in words if abs(v) < 1e6]          # a number no machine could mean (and inf) is dropped
         tgt = {}
         ijk = {}
         for w, v in words:
@@ -275,7 +276,7 @@ def fit(trace, g, tol=0.4, skip_lns=()):
     for m in g["moves"]:
         if m[9]:
             by_line.setdefault(m[0], []).append(m)
-    pts, dz, dx, dy = [], [], [], []
+    pts, dz, dz_own, dx, dy = [], [], [], [], []
     for r in trace:
         ln = r[4]
         if ln is None or r[7] != "Run" or r[3] > TOP or ln in skip_lns:
@@ -294,6 +295,8 @@ def fit(trace, g, tol=0.4, skip_lns=()):
         if own and len(own) == 1:
             m = own[0]
             ex, ey = abs(m[5] - m[2]), abs(m[6] - m[3])
+            if abs(m[7] - m[4]) < 1e-6 and ex + ey > 2.0:
+                dz_own.append(r[3] - m[7])                # a long level move: the logged line is exact there
             if ex < 1e-6 and (ey < 1e-6 or ey > 2.0):
                 dx.append(r[1] - m[5])
             if ey < 1e-6 and (ex < 1e-6 or ex > 2.0):
@@ -302,7 +305,7 @@ def fit(trace, g, tol=0.4, skip_lns=()):
         return None
     if len(pts) > 6000:
         pts = pts[::len(pts) // 6000 + 1]
-    zz = _median(dz)
+    zz = _median(dz) if len(dz) >= 5 else _median(dz_own or dz)
     zero = [_median(dx) if len(dx) >= 3 else _median([r[1] - w[len(w) // 2][5] for r, w in pts]),
             _median(dy) if len(dy) >= 3 else _median([r[2] - w[len(w) // 2][6] for r, w in pts])]
 

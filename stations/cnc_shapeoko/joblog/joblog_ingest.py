@@ -51,7 +51,7 @@ BREW_PY = "/opt/homebrew/bin/python3"
 EXTRAS = os.path.join(HOME, ".claude/state/brief-extras.md")
 COURSES = {"4962": "AI Frontiers", "4951": "3D Studio 1", "5074": "3D Studio 2", "5067": "Art & Technology",
            "4936": "Computer Coding Studio"}
-CODE_V = 14                      # bump to redo every job's enrichment
+CODE_V = 15                      # bump to redo every job's enrichment
 IN = 25.4
 FAR = 1.5                       # a feed or depth this many times the library's is "far outside"
 HOLD_FLAG_S = 300
@@ -924,14 +924,20 @@ def brief_line(db, today):
 
 
 def put_extras(tag, line):
-    """Replace this job's line (by its tag) in brief-extras.md, or remove it when line is None."""
+    """Put this job's line (found by its tag) in brief-extras.md, or remove it when line is None.
+    Other jobs append to the same file, so the common case is a plain append; the file is
+    rewritten only when an older line of ours has to come out."""
     try:
         with open(EXTRAS) as f:
-            rows = [r for r in f.read().splitlines() if r.strip() and not r.startswith(tag)]
+            rows = [r for r in f.read().splitlines() if r.strip()]
     except OSError:
         rows = []
-    if line:
-        rows.append(line)
+    if not any(r.startswith(tag) for r in rows):
+        if line:
+            with open(EXTRAS, "a") as f:
+                f.write(line.replace("\n", " ") + "\n")
+        return
+    rows = [r for r in rows if not r.startswith(tag)] + ([line.replace("\n", " ")] if line else [])
     tmp = EXTRAS + ".cnc.tmp"
     with open(tmp, "w") as f:
         f.write("\n".join(rows) + ("\n" if rows else ""))
