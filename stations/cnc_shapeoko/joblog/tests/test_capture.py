@@ -160,6 +160,63 @@ class Loads(unittest.TestCase):
         self.run_job(c)
         self.assertEqual(b.jobs()[0]["file_load"]["name"], "good.nc")
 
+    def test_a_failed_selection_seconds_before_start_is_still_not_the_job_s_file(self):
+        b, c = self.b, Clock()
+        good, bad = b.file("good.nc", "G0 X1\n"), b.file("drawing.dxf", "0\nSECTION\n")
+        c.st("Idle", n=2)
+        b.feed(c)
+        b.choose(good, c.t)
+        c.cm(LOAD, dt=0.5).st("Idle", n=20)
+        b.feed(c)
+        b.choose(bad, c.t)                                           # no load line follows; Start is pressed 5 s later
+        c.st("Idle", n=5)
+        self.run_job(c)
+        self.assertEqual(b.jobs()[0]["file_load"]["name"], "good.nc")
+
+    def test_a_file_loaded_while_the_service_was_down(self):
+        b, c = self.b, Clock()
+        first, second = b.file("A_first.nc", "G0 X1\n"), b.file("B_second.nc", "G0 X2\n")
+        c.st("Idle", n=2)
+        b.feed(c)
+        b.choose(first, c.t)
+        c.cm(LOAD, dt=0.5).st("Idle", n=5)
+        b.feed(c)
+        b.cap.checkpoint()                                            # the service stops here
+        t_load = c.t + 60
+        b.entries[second] = (t_load, t_load, 1)                       # ... and B is chosen and run while it is down
+        write_xbel(b.xb, b.entries)
+        put(b.gj, json.dumps({"lastDirectory": second}))
+        c.st("Idle", n=60).cm(LOAD, dt=0.5)
+        c.st("Idle", n=3).st("Run", ln=5, feed=900, rpm=12000, n=20).cmd("gc_program_end").st("Idle", n=2)
+        new = cm_joblog.Capture(b.out, cm_joblog.LiveLoads, profile=None, global_json=b.gj, xbel=b.xb)
+        self.assertIsNotNone(new.restore())
+        b.cap = new
+        for row in c.rows:                                            # the backlog arrives in one burst, hours of journal time in a second
+            new.feed(*row)
+            new.tick(c.t + 500, row[0])
+        fl = b.jobs()[0]["file_load"]
+        self.assertEqual(fl["name"], "B_second.nc")
+        self.assertTrue(fl["confirmed"])
+
+    def test_a_load_nobody_named_after_a_restart_is_unidentified_not_the_old_file(self):
+        b, c = self.b, Clock()
+        first = b.file("A_first.nc", "G0 X1\n")
+        c.st("Idle", n=2)
+        b.feed(c)
+        b.choose(first, c.t)
+        c.cm(LOAD, dt=0.5).st("Idle", n=5)
+        b.feed(c)
+        b.cap.checkpoint()
+        c.st("Idle", n=60).cm(LOAD, dt=0.5)                           # a load the two files do not show (xbel unreadable, say)
+        c.st("Idle", n=3).st("Run", ln=5, feed=900, rpm=12000, n=20).cmd("gc_program_end").st("Idle", n=2)
+        new = cm_joblog.Capture(b.out, cm_joblog.LiveLoads, profile=None, global_json=b.gj, xbel=b.xb)
+        new.restore()
+        b.cap = new
+        for row in c.rows:
+            new.feed(*row)
+            new.tick(c.t + 500, row[0])
+        self.assertIsNone(b.jobs()[0]["file_load"]["name"])
+
     def test_the_same_file_run_twice_is_marked_reused(self):
         b, c = self.b, Clock()
         p = b.file("again.nc", "G0 X1\n")

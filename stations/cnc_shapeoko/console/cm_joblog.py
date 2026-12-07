@@ -46,6 +46,7 @@ KEEP_DAYS = 60                    # an archived file older than this is removed 
 CONFIRM_S = 12.0                  # a selection and the journal's load line this close are one load
 CHECKPOINT_S = 15.0
 HEARTBEAT_S = 30.0
+LOST_S = 900.0                    # a jump this long between the saved journal position and the next line means the place was lost
 MATCHES = ["_COMM=CarbideMotion", "+", "_TRANSPORT=kernel", "+", "SYSLOG_IDENTIFIER=systemd-logind",
            "+", "_COMM=udisksd", "+", "SYSLOG_IDENTIFIER=systemd-shutdown"]
 FIELDS = "--output-fields=MESSAGE,_COMM,_TRANSPORT,SYSLOG_IDENTIFIER,_PID,_BOOT_ID"
@@ -228,6 +229,10 @@ class Archive:
             write_atomic(mp, json.dumps(known, indent=1, sort_keys=True))
             return meta
         except OSError as exc:
+            try:
+                os.unlink(os.path.join(self.root, ".incoming-%d" % os.getpid()))     # a copy cut short (the stick left)
+            except OSError:
+                pass
             meta.update({"missing": True, "error": "%s" % exc.__class__.__name__})
             return meta
 
@@ -298,7 +303,9 @@ class LiveLoads:
         except OSError:
             return None
 
-    def poll(self, now):
+    def poll(self, now, jt=None):
+        """now: wall clock, for the two files. jt: the time of the newest journal line, which is
+        what a load line's age is measured against (after a restart the journal is replayed late)."""
         g, x = self._mt(self.gpath), self._mt(self.xpath)
         if g != self.g_mtime or x != self.x_mtime:
             self.g_mtime, self.x_mtime = g, x
@@ -307,7 +314,7 @@ class LiveLoads:
         if self.due is not None and now >= self.due:
             self.due = None
             self._resolve(now)
-        self._expire(now)
+        self._expire(jt if jt is not None else now)
 
     def _resolve(self, now):
         gj = read_json(self.gpath)
@@ -367,12 +374,17 @@ class LiveLoads:
                 self.record(dict(rec, kind="unidentified"))
 
     def for_job(self, t, job_id):
-        """The load a job that started at t ran: the newest load that took, at or before t."""
-        for rec in reversed(self.loads):
-            if rec["t"] > t + 1.0:
-                continue
-            if rec["confirmed"] is False and t - rec["t"] > CONFIRM_S:
-                continue                             # chosen, never loaded: the previous file is still current
+        """The load a job that started at t ran: the newest load that took, at or before t.
+        Called when the job closes, so a selection with no load line by now never loaded. If the
+        journal logged a load after the newest known file and nothing named it, the answer is
+        "unidentified", never the older file."""
+        cands = [r for r in self.loads if r["t"] <= t + 1.0 and r["confirmed"] is not False]
+        orphan = [m for m in self.markers if m[0] <= t + 1.0]
+        best = max(cands, key=lambda r: r["t"]) if cands else None
+        if orphan and (best is None or max(m[0] for m in orphan) > best["t"] + CONFIRM_S):
+            return {"n": None, "t": max(m[0] for m in orphan), "path": None, "name": None, "sources": [], "confirmed": True,
+                    "initial": False, "tools": [], "file": None, "reused": 0}
+        for rec in ([best] if best else []):
             rec["used_by"].append(job_id)
             out = {k: rec.get(k) for k in ("n", "t", "path", "name", "sources", "confirmed", "initial", "tools", "file",
                                            "backfill", "xbel", "candidates")}
@@ -387,8 +399,9 @@ class LiveLoads:
     def restore(self, st):
         self.loads, self.markers = st.get("loads") or [], st.get("markers") or []
         self.g_last, self.x_last, self.seq = st.get("g_last"), st.get("x_last") or {}, st.get("seq") or 0
-        self.g_mtime = self.x_mtime = None           # force one resolve: catches a load made while we were down
+        self.g_mtime, self.x_mtime = self._mt(self.gpath), self._mt(self.xpath)
         self.due = None
+        self._resolve(time.time())                   # a load made while the service was down, before any journal line is replayed
 
 
 class BackfillLoads:
@@ -401,12 +414,13 @@ class BackfillLoads:
         self.record = record or (lambda rec: None)
         self.x = read_xbel(xbel) or {}
         self.loads = []
+        self.markers = []          # always empty here: every load line becomes a record at once
         self.seq = 0
 
     def start(self, now):
         pass
 
-    def poll(self, now):
+    def poll(self, now, jt=None):
         pass
 
     def marker(self, t, tools):
@@ -476,8 +490,13 @@ class Capture:
         self.tr_file.close()
         raw = os.path.join(self.out, "trace", self.tr_id + ".csv")
         if job_id is not None:
-            with open(raw, "rb") as src, gzip.open(raw + ".gz", "wb") as dst:
-                shutil.copyfileobj(src, dst)
+            tmp = raw + ".gz.tmp"
+            with open(raw, "rb") as src, open(tmp, "wb") as out:
+                with gzip.GzipFile(fileobj=out, mode="wb") as dst:
+                    shutil.copyfileobj(src, dst)
+                out.flush()
+                os.fsync(out.fileno())
+            os.replace(tmp, raw + ".gz")             # a reader never sees half a trace
             os.unlink(raw)
         self.tr_file = self.tr_id = None
 
@@ -519,8 +538,8 @@ class Capture:
     def feed(self, t, boot, src, msg):
         self.seg.feed(t, boot, src, msg)
 
-    def tick(self, now):
-        self.loads.poll(now)
+    def tick(self, now, jt=None):
+        self.loads.poll(now, jt)
 
     # -- persistence
     def checkpoint(self):
@@ -572,16 +591,17 @@ def follow():
         extra = ["-f", "--lines=0"]
         cap.loads.start(time.time())
         log("first start: following from now")
-    proc = subprocess.Popen(journal_cmd(extra), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    errlog = open(os.path.join(STATE_DIR, "journalctl.err"), "w")     # a file, not a pipe nobody drains
+    proc = subprocess.Popen(journal_cmd(extra), stdout=subprocess.PIPE, stderr=errlog)
     time.sleep(1.0)
     if proc.poll() is not None and st:
-        # the saved position is gone (the journal was vacuumed past it): resume by time and say so
-        err = proc.stderr.read().decode(errors="replace").strip()[:200]
-        log("journal refused the saved position (%s); resuming by time" % err)
+        # a malformed saved position: resume by time and say so
+        log("journal refused the saved position; resuming by time")
         since = "@%d" % int(cap.seg.s.get("last_t") or time.time())
         if cap.seg.s.get("job"):
             cap.seg.s["job"]["partial"] = True
-        proc = subprocess.Popen(journal_cmd(["-f", "--since", since]), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        proc = subprocess.Popen(journal_cmd(["-f", "--since", since]), stdout=subprocess.PIPE, stderr=errlog)
+    saved_t = cap.seg.s.get("last_t") if st else None
     fd = proc.stdout.fileno()
     os.set_blocking(fd, False)
     buf = b""
@@ -603,11 +623,20 @@ def follow():
                 d = decode(raw)
                 if d is None:
                     continue
+                if saved_t is not None:
+                    # journalctl does not refuse a position the journal has since dropped: it starts at
+                    # the oldest line it still has. If the first line is far from where we stopped, the
+                    # place was lost; an open job cannot be carried across that.
+                    if d[0] - saved_t > LOST_S and cap.seg.s.get("job"):
+                        log("the journal no longer holds the saved position (%.0f s jump); closing the open job" % (d[0] - saved_t))
+                        cap.seg.s["job"]["partial"] = True
+                        cap.seg._close(saved_t, "unmarked", "the log service lost its place in the journal")
+                    saved_t = None
                 cap.feed(d[0], d[1], d[2], d[3])
                 cap.cursor = d[4] or cap.cursor
                 last_line_t = d[0]
         now = time.time()
-        cap.tick(now)
+        cap.tick(now, last_line_t)
         if now - last_ck >= CHECKPOINT_S or cap.n_jobs != jobs_at_ck:
             cap.checkpoint()
             last_ck, jobs_at_ck = now, cap.n_jobs
@@ -648,9 +677,9 @@ def replay(lines, out, live_loads=False, xbel=XBEL, global_json=GLOBAL_JSON, pro
         if on_time:
             on_time(cap, t)
         cap.feed(t, boot, src, msg)
-        cap.tick(t)
+        cap.tick(t, t)
     if t is not None:
-        cap.tick(t + CONFIRM_S + 5)
+        cap.tick(t + CONFIRM_S + 5, t + CONFIRM_S + 5)
     cap.seg.finish()
     cap._trace_close(None)
     return cap

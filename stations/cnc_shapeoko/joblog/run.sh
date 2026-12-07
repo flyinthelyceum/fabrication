@@ -11,8 +11,8 @@ mkdir -p "$DATA/state"
 LOG="$DATA/state/run.log"
 LOCK="$DATA/state/run.lock"
 if ! /bin/mkdir "$LOCK" 2>/dev/null; then
-  # a run older than 30 minutes is a dead one: clear its lock and carry on
-  if [ -n "$(/usr/bin/find "$LOCK" -maxdepth 0 -mmin +30 2>/dev/null)" ]; then /bin/rmdir "$LOCK"; /bin/mkdir "$LOCK"; else exit 0; fi
+  # a run is ended by its own 20-minute alarm, so a lock older than 25 minutes is a dead one: clear it and carry on
+  if [ -n "$(/usr/bin/find "$LOCK" -maxdepth 0 -mmin +25 2>/dev/null)" ]; then /bin/rmdir "$LOCK"; /bin/mkdir "$LOCK"; else exit 0; fi
 fi
 trap '/bin/rmdir "$LOCK" 2>/dev/null' EXIT
 /usr/bin/python3 "$APP/joblog_ingest.py" "$@" >> "$LOG" 2>&1

@@ -28,6 +28,7 @@ import hashlib
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import time
@@ -51,9 +52,10 @@ BREW_PY = "/opt/homebrew/bin/python3"
 EXTRAS = os.path.join(HOME, ".claude/state/brief-extras.md")
 COURSES = {"4962": "AI Frontiers", "4951": "3D Studio 1", "5074": "3D Studio 2", "5067": "Art & Technology",
            "4936": "Computer Coding Studio"}
-CODE_V = 15                      # bump to redo every job's enrichment
+CODE_V = 17                      # bump to redo every job's enrichment
 IN = 25.4
 FAR = 1.5                       # a feed or depth this many times the library's is "far outside"
+JOB_ID = re.compile(r"^\d{8}-\d{6}-[0-9a-z]{1,8}$")      # the only shape of ID that may reach a file name
 HOLD_FLAG_S = 300
 HOLD_SPINDLE_S = 60             # a pause with the spindle on is flagged from this length; shorter ones stay in the pause table
 GRACE_S = 600                   # a job this close to a class period counts as in it (passing time, setting up)
@@ -127,7 +129,9 @@ def dur(s):
 def pull():
     """Returns (reachable, error text or None). An unreachable station is a fact, not a failure."""
     os.makedirs(STATION, exist_ok=True)
-    cmd = ["/usr/bin/rsync", "-a", "--timeout=30", "--exclude", "state.json*", "--exclude", "*.tmp",
+    # -rt, not -a: regular files and their times only. The station's state directory belongs to the
+    # console's desktop user, so a symlink planted there must never be copied, let alone followed.
+    cmd = ["/usr/bin/rsync", "-rt", "--timeout=30", "--exclude", "state.json*", "--exclude", "*.tmp", "--exclude", "journalctl.err",
            "--exclude", ".incoming-*", "--exclude", "acks.txt", "-e", "/usr/bin/ssh", HOST + ":" + REMOTE, STATION + "/"]
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
@@ -148,7 +152,7 @@ def archived(sha):
         return None
     for d in archive_dirs():
         p = os.path.join(d, sha, "data")
-        if os.path.isfile(p):
+        if os.path.isfile(p) and not os.path.islink(p) and not os.path.islink(os.path.dirname(p)):
             return p
     return None
 
@@ -162,7 +166,7 @@ def acknowledge(push=True):
             continue
         for sha in sorted(os.listdir(d)):
             p = os.path.join(d, sha, "data")
-            if not re.match(r"^[0-9a-f]{64}$", sha) or not os.path.isfile(p):
+            if not re.match(r"^[0-9a-f]{64}$", sha) or not os.path.isfile(p) or os.path.islink(p):
                 continue
             st = os.stat(p)
             key = "%d:%d" % (st.st_size, int(st.st_mtime))
@@ -317,6 +321,16 @@ GENERIC = set("home jared gcode media downloads documents desktop macbook etch f
               "flattening flatten strat yoyo engrave drag patch region left right pre mcfly prototype workbench".split())
 
 
+def words(text):
+    """The words of a file or folder name: split on anything that is not a letter and on case
+    changes (BigCircleBlock -> big, circle, block), lower case."""
+    out = set()
+    for chunk in re.split(r"[^A-Za-z]+", text or ""):
+        for w in re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+", chunk):
+            out.add(w.lower())
+    return out
+
+
 def who_evidence(fl, facts, when, students, before=None, start=None):
     """A list of {what, strength}. Strength: strong lead, lead, weak. Never a statement of who."""
     ev = []
@@ -324,15 +338,14 @@ def who_evidence(fl, facts, when, students, before=None, start=None):
     name = (fl or {}).get("name") or ""
     if path:
         folder = os.path.basename(os.path.dirname(path))
-        sq_file = re.sub(r"[^a-z]", "", os.path.splitext(name)[0].lower())
-        sq_folder = re.sub(r"[^a-z]", "", folder.lower())
+        tok_file, tok_folder = words(os.path.splitext(name)[0]), words(folder)
         hits = {}
         for s in students:
             for part, kind in ((s["last"], "last"), (s["first"], "first")):
                 p = re.sub(r"[^a-z]", "", part.lower())
                 if len(p) >= 4 and p not in GENERIC:
-                    for where, sq in (("file", sq_file), ("folder", sq_folder)):
-                        if p in sq:
+                    for where, toks in (("file", tok_file), ("folder", tok_folder)):
+                        if p in toks:                  # a whole word, never a piece of one ("book" is not in "macbook")
                             hits.setdefault((p, kind, where), set()).add((s["name"], s["course"], s["section"]))
                             break
         for (p, kind, where), who in sorted(hits.items(), key=lambda kv: (kv[0][1] != "last", len(kv[1]))):
@@ -348,8 +361,9 @@ def who_evidence(fl, facts, when, students, before=None, start=None):
                                    % (where, p, kind, len(names), ", ".join(names[:4]) + (" and others" if len(names) > 4 else "")),
                            "strength": "weak"})
         if path.startswith("/home/jared/gcode/") or path.startswith("/home/jared/Downloads/"):
-            ev.append({"what": "the file sat in %s on the station's own disk, where programs staged from the Mini or downloaded at the console live"
-                               % ("~/gcode" if "/gcode/" in path else "~/Downloads"), "strength": "weak"})
+            ev.append({"what": "the file was on the station's own disk, in %s" % (
+                "~/gcode, where programs sent from the Mini are put" if "/gcode/" in path else "~/Downloads, where files fetched at the console land"),
+                "strength": "weak"})
     dev = ((fl or {}).get("file") or {}).get("device")
     if dev:
         ev.append({"what": "loaded from USB stick %s (label %s, serial %s)" % (dev.get("uuid") or "?", dev.get("label") or "none", dev.get("serial") or "?"),
@@ -365,7 +379,8 @@ def who_evidence(fl, facts, when, students, before=None, start=None):
         if facts.get("author"):
             ev.append({"what": "the file's own author field: %s" % facts["author"][:80], "strength": "lead"})
         if facts.get("made_on"):
-            ev.append({"what": "made with Carbide Create on: %s" % facts["made_on"], "strength": "weak"})
+            ev.append({"what": "drawn in Carbide Create on %s" % ("a Mac" if "Mac" in facts["made_on"] else ("Windows" if "Win" in facts["made_on"] else facts["made_on"][:40])),
+                       "strength": "weak"})
     if when and when.get("kind") in ("class", "club"):
         ev.append({"what": "ran during %s" % when["text"], "strength": "weak"})
     elif when and when.get("kind") == "outside":
@@ -494,7 +509,7 @@ def file_facts(path, name):
         return None, None
 
 
-def enrich(job, students, lib, profile_now, totals):
+def enrich(job, students, lib, profile_now, totals, with_trace=True):
     fl = job.get("file_load") or {}
     f = fl.get("file") or {}
     sha = f.get("sha256")
@@ -511,7 +526,7 @@ def enrich(job, students, lib, profile_now, totals):
          "spindle_s": job.get("spindle") or {}, "idle_spindle_s": job.get("idle_spindle_s") or 0,
          "tool_changes": job.get("tool_changes") or [], "tool_change_open": bool(job.get("tool_change_open")),
          "measurements": job.get("measurements") or [], "sticks_out": job.get("sticks_out") or [],
-         "n_motion": job.get("n_motion"), "trace_n": job.get("trace_n")}
+         "n_motion": job.get("n_motion"), "trace_n": job.get("trace_n"), "waiting_at_end_s": job.get("waiting_at_end_s") or 0}
     e["holds"] = [{"at": hm(h["t"]), "t": h["t"], "s": h["s"], "length": dur(h["s"]), "ln": h.get("ln"), "rpm": h.get("rpm") or 0,
                    "spindle_on": bool(h.get("spindle_on")), "ended": ENDED.get(h.get("ended"), h.get("ended")),
                    "kind": h.get("kind"), "pos": h.get("pos")} for h in job.get("holds") or []]
@@ -538,9 +553,9 @@ def enrich(job, students, lib, profile_now, totals):
         both = len(file["sources"]) >= 2
         if fl.get("backfill"):
             x = fl.get("xbel") or {}
-            notes.append("named by the desktop's recent-files list: its %s load time for this file is the second the journal logged a load"
+            notes.append("named by one record: the desktop's recent-files list gives this file's %s load as the same seconds the journal logged a load"
                          % ("last" if x.get("which") == "modified" else "first"))
-            strength = "named"
+            strength = "one record"
         elif fl.get("initial"):
             notes.append("loaded before the log service started; taken from Carbide Motion's own setting" + (" and the recent-files list" if both else ""))
             strength = "named" if both else "one record"
@@ -551,7 +566,9 @@ def enrich(job, students, lib, profile_now, totals):
             notes.append("name taken from %s alone" % " and ".join(s.replace("_", " ") for s in file["sources"]) + ("" if fl.get("confirmed") else "; the journal logged no load line"))
             strength = "one record"
         if f.get("missing"):
-            notes.append("the file was gone before a copy could be taken (the stick had left); the name is all there is")
+            notes.append({"FileNotFoundError": "the file was no longer there when a copy was attempted (a stick that has left looks like this); the name is all there is",
+                          "PermissionError": "the file could not be opened for a copy (permission refused); the name is all there is"}.get(
+                              f.get("error"), "the file could not be copied (%s); the name is all there is" % (f.get("error") or "read error")))
         elif not path:
             notes.append("no copy held on the Mini yet")
         if file["changed_since_load"]:
@@ -559,7 +576,7 @@ def enrich(job, students, lib, profile_now, totals):
 
     # the trace, the fit, the work zero
     tr_path = os.path.join(src_dir(job), "trace", job["id"] + ".csv.gz")
-    trace = gv.read_trace(tr_path) if os.path.isfile(tr_path) else []
+    trace = gv.read_trace(tr_path) if with_trace and os.path.isfile(tr_path) and not os.path.islink(tr_path) else []
     zero = None
     zs = job.get("zero")
     meas = [m["z"] for m in (b.get("measurements") or []) + (job.get("measurements") or [])]
@@ -607,8 +624,8 @@ def enrich(job, students, lib, profile_now, totals):
                              % (", ".join("#%d" % n for n in logged), ", ".join("#%s" % n for n in named_tools)))
                 strength = "conflict"
     file["strength"] = strength
-    file["strength_text"] = {"verified": "verified against the machine's own trace", "named": "named at load; no content to check it against",
-                             "one record": "named by one record only", "candidate": "not named; candidates only", "unidentified": "unidentified",
+    file["strength_text"] = {"verified": "verified against the machine's own trace", "named": "named at load by two records; content not checked",
+                             "one record": "named by one record; content not checked", "candidate": "not named; candidates only", "unidentified": "unidentified",
                              "conflict": "name and content disagree"}[strength]
     file["strength_short"] = {"verified": None, "named": None, "one record": "name unverified", "candidate": None, "unidentified": None,
                               "conflict": "name and content disagree"}[strength]
@@ -633,6 +650,8 @@ def enrich(job, students, lib, profile_now, totals):
     done = job["outcome"] == "ran_to_end" or (job["outcome"] == "ended_unmarked" and total and (job.get("max_ln") or 0) >= total - 3)
     if done and job["outcome"] != "ran_to_end":
         e["outcome_text"] = "reached the last line"
+    if job["outcome"] == "power_lost" and "shut down" in (job.get("detail") or ""):
+        e["outcome_text"] = "computer shut down mid-job"
     e["finished"] = bool(done)
 
     # depth, size, drawing
@@ -737,6 +756,8 @@ def flags_for(e):
             h["flagged"] = True
     if e["tool_change_open"]:
         fl.append({"code": "tool_open", "text": "a tool change was started and never finished"})
+    elif not e["finished"] and (e.get("waiting_at_end_s") or 0) >= 30:
+        fl.append({"code": "tool_open", "text": "ended after %s waiting at a prompt (a tool change left open looks like this)" % dur(e["waiting_at_end_s"])})
     for o in e["feed_check"]["over"]:
         fl.append({"code": "feeds", "text": o})
     for t in e.get("sticks_out") or []:
@@ -746,7 +767,7 @@ def flags_for(e):
     return fl
 
 
-CONTEXT = ("outside", "rerun", "stick_out")     # worth noting, not something that went wrong: never red
+CONTEXT = ("outside", "rerun", "stick_out", "unread")     # worth noting, not something that went wrong: never red
 
 
 def tier(e):
@@ -798,7 +819,8 @@ def load_station_jobs():
         for r in read_lines(os.path.join(STATION, sub, "jobs.jsonl")):
             if r.get("amend"):
                 amends.append(r)
-            elif r.get("id") and r.get("start"):
+            elif isinstance(r.get("id"), str) and JOB_ID.match(r["id"]) and isinstance(r.get("start"), (int, float)) \
+                    and isinstance(r.get("end"), (int, float)) and isinstance(r.get("outcome"), str):
                 jobs[r["id"]] = r                      # the live record, read second, replaces a backfilled one
     for a in amends:
         if a.get("id") in jobs:
@@ -819,7 +841,13 @@ def ingest():
     students = roster()
     lib = feeds_library()
     events = read_lines(os.path.join(STATION, "backfill", "events.jsonl")) + read_lines(os.path.join(STATION, "events.jsonl"))
-    events.sort(key=lambda r: r.get("t") or 0)
+    seen_ev, uniq = set(), []
+    for ev in sorted(events, key=lambda r: r.get("t") or 0):
+        key = (round(ev.get("t") or 0, 3), ev.get("kind"))
+        if key not in seen_ev:                          # the last seconds before a restart are replayed and logged twice
+            seen_ev.add(key)
+            uniq.append(ev)
+    events = uniq
     prof = read_json(os.path.join(STATION, "profile-at-backfill.json"))
     profile_now = None
     if prof and raw:
@@ -851,11 +879,20 @@ def ingest():
         else:
             try:
                 e = enrich(j, students, lib, profile_now, totals)
+                write_json(cp, {"sig": sig, "e": e})
             except Exception as exc:
                 log("job %s could not be read in full: %s: %s" % (j["id"], exc.__class__.__name__, exc))
-                continue
-            write_json(cp, {"sig": sig, "e": e})
+                try:
+                    bare = dict(j, file_load=None, zero=None)
+                    bare["id_trace_skip"] = True
+                    e = enrich(bare, [], None, None, {}, with_trace=False)
+                    e["read_error"] = exc.__class__.__name__
+                except Exception as exc2:
+                    log("job %s dropped: %s" % (j["id"], exc2.__class__.__name__))
+                    continue
         e["flags"] = flags_for(e)
+        if e.get("read_error"):
+            e["flags"].append({"code": "unread", "text": "this record could not be read in full (%s); what is shown is the bare journal record" % e["read_error"]})
         out.append(e)
     cross_flags(out)
     for e in out:
@@ -880,7 +917,15 @@ def ingest():
         elif k == "load":
             d["loads"] += 1
     hb = read_json(os.path.join(STATION, "heartbeat"))
-    opened = read_json(os.path.join(STATION, "open.json"))
+    if not isinstance(hb, dict) or not isinstance(hb.get("t"), (int, float)):
+        hb = None
+    opened = None
+    oj = (hb or {}).get("open_job")
+    if isinstance(oj, str) and JOB_ID.match(oj) and oj not in set(e["id"] for e in out):
+        try:
+            opened = {"id": oj, "start": datetime.datetime.strptime(oj[:15], "%Y%m%d-%H%M%S").timestamp()}
+        except ValueError:
+            opened = None
     db = {"generated_at": time.time(), "jobs": out[::-1], "days": days, "heartbeat": hb, "open": opened,
           "first_job": out[0]["start"] if out else None, "counts": {"jobs": len(out), "flagged": sum(1 for e in out if e["flagged"]), "noted": sum(1 for e in out if e["noted"])}}
     write_json(os.path.join(DB, "jobs.json"), db)
@@ -905,20 +950,23 @@ def brief_line(db, today):
     label = (span[0].strftime("%a %-d") if len(span) == 1 else "%s to %s" % (span[-1].strftime("%a %-d"), span[0].strftime("%a %-d")))
     head = "Shapeoko %s: %d job%s" % (label, len(jobs), "" if len(jobs) == 1 else "s")
 
+    def plain(text, n):
+        # a file name or a toolpath name is a student's text, and this line is later read by the brief's
+        # language model: keep plain characters only, and keep it short
+        return re.sub(r"[^A-Za-z0-9 .,:;_()%+-]", "_", text or "")[:n].strip()
+
     def nm(e):
-        # a file name is a student's text and this line is later read by the brief's language model:
-        # keep plain characters only, and keep it short
-        return re.sub(r"[^A-Za-z0-9 ._()+-]", "_", e["file"]["name"] or "")[:48].strip() or "unidentified file"
+        return plain(e["file"]["name"], 48) or "unidentified file"
 
     def at(e):
         return (local(e["start"]).strftime("%a ") if len(span) > 1 else "") + e["start_hm"]
     tail = ""
     if noted:
-        tail = " Also noted: " + "; ".join("%s %s (%s)" % (at(e), nm(e), ", ".join(f["text"] for f in e["flags"][:2])) for e in noted[:3]) \
+        tail = " Also noted: " + "; ".join("%s %s (%s)" % (at(e), nm(e), plain(", ".join(f["text"] for f in e["flags"][:2]), 120)) for e in noted[:3]) \
                + ("; +%d more" % (len(noted) - 3) if len(noted) > 3 else "") + "."
     if not flagged:
         return head + ", none flagged." + tail + (" https://labnode-mini.tail1b58cb.ts.net:8443/board/cnc" if noted else "")
-    parts = ["%s %s: %s" % (at(e), nm(e), "; ".join(f["text"] for f in e["flags"] if f["tier"] == "hard")[:220]) for e in flagged[:4]]
+    parts = ["%s %s: %s" % (at(e), nm(e), plain("; ".join(f["text"] for f in e["flags"] if f["tier"] == "hard"), 220)) for e in flagged[:4]]
     more = "" if len(flagged) <= 4 else " (+%d more)" % (len(flagged) - 4)
     return "%s, %d flagged. %s%s.%s https://labnode-mini.tail1b58cb.ts.net:8443/board/cnc" % (head, len(flagged), " | ".join(parts), more, tail)
 
@@ -954,7 +1002,7 @@ def health(reachable, err, db):
     hb = (db or {}).get("heartbeat") or {}
     st["heartbeat_t"] = hb.get("t")
     hb_age = (st["last_pull_ok"] - hb["t"]) if reachable and hb.get("t") else None
-    st["capture_ok"] = None if hb_age is None else hb_age < 600
+    st["capture_ok"] = (False if reachable else None) if hb_age is None else hb_age < 600
     today = datetime.date.today()
     stamp = today.isoformat()
     # the station off the tailnet: worth a line only once a whole school day has gone by without a pull
@@ -966,7 +1014,8 @@ def health(reachable, err, db):
         line = "CNC job log: the station (cnc-station-02) has not answered since %s; %d school day%s with no record. Is it on?" % (
             local(last_ok).strftime("%a %-d %b %H:%M") if last_ok else "the log was set up", len(days_missed), "" if len(days_missed) == 1 else "s")
     elif reachable and st["capture_ok"] is False:
-        line = "CNC job log: the station answers but its capture service has written no heartbeat since %s. Jobs since then are not being recorded live (the journal still has them)." % local(hb["t"]).strftime("%a %-d %b %H:%M")
+        line = "CNC job log: the station answers but its logger has written no heartbeat %s. Jobs are not being recorded as they run (the station's own log still has them)." % (
+            "since " + local(hb["t"]).strftime("%a %-d %b %H:%M") if hb.get("t") else "at all")
     if line and st.get("health_line_day") != stamp:
         put_extras("CNC job log:", line)
         st["health_line_day"] = stamp
@@ -976,6 +1025,7 @@ def health(reachable, err, db):
 
 
 def main():
+    signal.alarm(20 * 60)            # a run that hangs (a file built to stall a reader) dies here; launchd starts the next one
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-pull", action="store_true")
     ap.add_argument("--brief-line", action="store_true")

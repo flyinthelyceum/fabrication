@@ -220,6 +220,34 @@ class Synthetic(unittest.TestCase):
         self.assertEqual(j["outcome"], "ended_unmarked")
         self.assertIn("jogging", j["detail"])
 
+    def test_app_gone_ends_the_job_at_its_last_line_not_hours_later(self):
+        c = Clock().running()
+        t_last = c.t
+        for _ in range(20):
+            c.other("logind", "New session 12 of user jared.", dt=1800)   # the Mini's own pulls keep logging
+        c.pid = "200"
+        c.cm("[ I ] [thread 2] Carbide Motion Start").st("Idle", n=2)
+        j, _ = self.one(c)
+        self.assertEqual(j["outcome"], "app_closed")
+        self.assertAlmostEqual(j["end"], t_last, delta=1.0)
+
+    def test_no_end_marker_ends_when_the_program_last_moved(self):
+        c = Clock().running()
+        t_last = c.t
+        c.st("Idle", n=5).st("Idle", n=1, dt=7200).cmd("Continuous Jogging Cycle 2").st("Jog", n=2).st("Idle", n=2)
+        j, _ = self.one(c)
+        self.assertEqual(j["outcome"], "ended_unmarked")
+        self.assertAlmostEqual(j["end"], t_last, delta=1.0)
+        self.assertLess(j["duration_s"], 60)
+
+    def test_stopped_while_waiting_at_a_prompt(self):
+        c = Clock().running().st("Idle", n=90).cm("[ I ] [thread 2] Grbl::grbl_reset()")
+        j, _ = self.one(c)
+        self.assertEqual(j["outcome"], "stopped_on_screen")
+        self.assertTrue(85 <= j["waiting_at_end_s"] <= 95)
+        j, _ = self.one(Clock().running().cm("[ I ] [thread 2] Grbl::grbl_reset()"))
+        self.assertEqual(j["waiting_at_end_s"], 0)
+
     def test_spindle_left_on_while_idle_between_jobs(self):
         c = Clock().st("Idle", rpm=18000, n=60).running().cmd("gc_program_end").st("Idle", n=2)
         j, _ = self.one(c)

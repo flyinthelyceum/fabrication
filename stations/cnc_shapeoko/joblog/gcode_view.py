@@ -23,6 +23,9 @@ COMMENT = re.compile(r"\(([^)]*)\)|;(.*)$")
 
 
 # ---- G-code --------------------------------------------------------------------------------
+MAX_MOVES = 1500000        # a program past this is read no further; real ones here are under 100,000
+
+
 def parse_gcode(text, max_lines=2000000):
     """Line numbers here are 1-based file lines. Carbide Motion's Ln counts from 0, so Ln:n is
     file line n + 1 (read on the station: the first motion line of a file whose line 5 is its
@@ -43,7 +46,7 @@ def parse_gcode(text, max_lines=2000000):
     units_word = None
     n = 0
     for n, raw in enumerate(text.splitlines(), 1):
-        if n > max_lines:
+        if n > max_lines or len(moves) > MAX_MOVES:
             break
         line = raw.strip()
         if not line:
@@ -119,7 +122,7 @@ def parse_gcode(text, max_lines=2000000):
                 a1 -= 2 * math.pi
             if mode == 3 and a1 <= a0:
                 a1 += 2 * math.pi
-            steps = max(2, min(48, int(abs(a1 - a0) * r / 1.0) + 1))
+            steps = max(2, min(48 if len(moves) < 200000 else 8, int(abs(a1 - a0) * r / 1.0) + 1))
             p = list(pos)
             for k in range(1, steps + 1):
                 a = a0 + (a1 - a0) * k / steps
@@ -187,6 +190,19 @@ def read_c2d(path):
     out = {"kind": "c2d", "tools": [], "toolpaths": [], "material": None, "stock": None, "machine": None,
            "author": None, "notes": None}
     con = sqlite3.connect("file:%s?mode=ro&immutable=1" % path.replace("?", "%3f").replace("#", "%23"), uri=True)
+    budget = [4000]
+
+    def tick():                                   # a file built to make SQLite spin is cut off, not waited for
+        budget[0] -= 1
+        return 1 if budget[0] < 0 else 0
+    con.set_progress_handler(tick, 10000)
+
+    def inflate(data):
+        d = zlib.decompressobj()
+        out = d.decompress(data or b"", 8 << 20)
+        if d.unconsumed_tail:
+            raise ValueError("item larger than 8 MB")
+        return out
     try:
         params = dict(con.execute("select key, value from params"))
         out["material"] = params.get("material") or None
@@ -207,11 +223,13 @@ def read_c2d(path):
                 out["made_on"] = " ".join(txt.split())[:120]
         for name, data in con.execute("select name, data from items where type = 'toolpath'"):
             try:
-                d = json.loads(zlib.decompress(data))
+                d = json.loads(inflate(data))
             except (zlib.error, ValueError, TypeError):
                 continue
-            tool = d.get("tool") or {}
-            sp = d.get("speeds") or {}
+            if not isinstance(d, dict):
+                continue
+            tool = d.get("tool") if isinstance(d.get("tool"), dict) else {}
+            sp = d.get("speeds") if isinstance(d.get("speeds"), dict) else {}
 
             def num(v):
                 try:
@@ -239,15 +257,20 @@ def read_trace(path):
     """Rows: [seconds from job start, x, y, z, line or None, feed, rpm, state], machine mm."""
     rows = []
     op = gzip.open if path.endswith(".gz") else open
-    with op(path, "rt", errors="replace") as f:
-        for r in csv.reader(line.replace("\0", "") for line in f):
-            if len(r) < 8:
-                continue
-            try:
-                rows.append([float(r[0]), float(r[1]), float(r[2]), float(r[3]), int(r[4]) if r[4] else None,
-                             int(r[5]), int(r[6]), r[7]])
-            except ValueError:
-                continue
+    try:
+        with op(path, "rt", errors="replace") as f:
+            for r in csv.reader(line.replace("\0", "") for line in f):
+                if len(r) < 8:
+                    continue
+                try:
+                    rows.append([float(r[0]), float(r[1]), float(r[2]), float(r[3]), int(r[4]) if r[4] else None,
+                                 int(r[5]), int(r[6]), r[7][:8]])
+                except ValueError:
+                    continue
+                if len(rows) > 2000000:
+                    break
+    except (EOFError, OSError, zlib.error, csv.Error):
+        pass                                      # a trace cut short: the rows read so far are still true
     return rows
 
 
@@ -371,10 +394,13 @@ def _simplify(pts, tol):
         ax, ay = pts[a]
         bx, by = pts[b]
         vx, vy = bx - ax, by - ay
-        L = math.hypot(vx, vy) or 1e-9
+        L = math.hypot(vx, vy)
         worst, wi = 0.0, None
         for i in range(a + 1, b):
-            d = abs((pts[i][0] - ax) * vy - (pts[i][1] - ay) * vx) / L
+            if L < 1e-9:                          # a closed shape: the chord has no length, so measure from its one end
+                d = math.hypot(pts[i][0] - ax, pts[i][1] - ay)
+            else:
+                d = abs((pts[i][0] - ax) * vy - (pts[i][1] - ay) * vx) / L
             if d > worst:
                 worst, wi = d, i
         if wi is not None and worst > tol:
@@ -401,11 +427,39 @@ def _svg(cut_lines, rapid_lines, box, stop, done_upto=None, size=240, label=""):
     pad = 12.0
     k = (size - 2 * pad) / max(w, h)
     ox, oy = pad + (size - 2 * pad - w * k) / 2.0, pad + (size - 2 * pad - h * k) / 2.0
-    tol = 0.35 / k
+
+    seen = set()
 
     def path(pl):
-        pl = _simplify(pl, tol)
-        return "M" + " L".join("%.1f %.1f" % (ox + (x - x0) * k, size - oy - (y - y0) * k) for x, y in pl)
+        # to tenths of a pixel first, and each stretch of line once: a contour repeated at every
+        # depth, or a circle run 4,000 times, is drawn as one line
+        q, last = [], None
+        for x, y in pl:
+            p = (round((ox + (x - x0) * k) * 10), round((size - oy - (y - y0) * k) * 10))
+            if p != last:
+                q.append(p)
+                last = p
+        runs, cur = [], []
+        for a, b in zip(q, q[1:]):
+            key = (a, b) if a <= b else (b, a)
+            if key in seen:
+                if len(cur) > 1:
+                    runs.append(cur)
+                cur = []
+                continue
+            seen.add(key)
+            if not cur:
+                cur = [a]
+            cur.append(b)
+        if len(cur) > 1:
+            runs.append(cur)
+        out = []
+        for r in runs:
+            if len(r) > 20000:
+                r = r[::len(r) // 20000 + 1] + [r[-1]]
+            r = _simplify(r, 3.5)
+            out.append("M" + " L".join("%.1f %.1f" % (x / 10.0, y / 10.0) for x, y in r))
+        return " ".join(out)
 
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" role="img" aria-label="%s">' % (size, size, label),
            '<rect width="%d" height="%d" fill="#fff"/>' % (size, size)]

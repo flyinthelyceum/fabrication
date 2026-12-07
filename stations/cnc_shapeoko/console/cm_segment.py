@@ -101,8 +101,10 @@ class Segmenter:
         if src.startswith("cm:"):
             pid = src[3:]
             if s["pid"] is not None and pid != s["pid"] and s["job"]:
-                self._close(s["last_t"] or t, "app_closed", "the application's process ID changed")
+                self._close(s.get("cm_t") or t, "app_closed", "the application's process ID changed")
             s["pid"] = pid
+            s["cm_prev_t"] = s.get("cm_t")
+            s["cm_t"] = t
             if msg.startswith("<"):
                 st = parse_status(msg)
                 if st:
@@ -144,7 +146,7 @@ class Segmenter:
         if has_ln and job["max_ln"] is not None and st["ln"] < job["max_ln"] - 5 and st["ln"] < 30 \
                 and job["max_ln"] > 60:
             # the program counter fell back to the top: a new run of a file started
-            self._close(s["last_t"] or t, "unmarked", "a new program started")
+            self._close(job.get("active_t") or s["last_t"] or t, "unmarked", "a new program started")
             job = self._open(t, st)
         state = st["state"]
         job["n_status"] += 1
@@ -156,6 +158,11 @@ class Segmenter:
             job["wait_s"] += dt
             if state == "Idle" and (st["rpm"] or 0) > 0:
                 job["idle_spindle_s"] += dt
+        if has_ln or state in ("Hold", "Door"):
+            job["active_t"] = t
+            job["idle_since"] = None
+        elif job.get("idle_since") is None:
+            job["idle_since"] = t
         if has_ln:
             s["last_motion_ln_t"] = t
             job["last_ln"] = st["ln"]
@@ -232,7 +239,7 @@ class Segmenter:
                 job["cmds"][cmd] = job["cmds"].get(cmd, 0) + 1
             if cmd.startswith(JOG_CMDS):
                 if job and not self._ln_recent(t):
-                    self._close(s["last_t"] or t, "unmarked", "the operator was jogging again")
+                    self._close(job.get("active_t") or s["last_t"] or t, "unmarked", "the operator was jogging again")
                     job = None
                 if cmd == "Homing Cycle":
                     s["gap"]["homing"].append(t)
@@ -317,7 +324,7 @@ class Segmenter:
             return
         if "Carbide Motion Start" in msg:
             if job:
-                self._close(s["last_t"] or t, "app_closed", "the application started again")
+                self._close(s.get("cm_prev_t") or s["last_t"] or t, "app_closed", "the application started again")
             s["gap"]["app_start"] = t
             self.emit("event", {"t": t, "kind": "app_start"})
             return
@@ -328,7 +335,7 @@ class Segmenter:
             return
         if "GLWindow::GLWindow()" in msg:
             if job and not self._ln_recent(t):
-                self._close(s["last_t"] or t, "unmarked", "another file was loaded")
+                self._close(job.get("active_t") or s["last_t"] or t, "unmarked", "another file was loaded")
             tools = [[n, d] for (tt, n, d) in s["recent_tools"] if t - tt <= 5.0]
             s["gap"]["loads"].append(t)
             self.emit("load_marker", {"t": t, "tools": tools})
@@ -389,7 +396,8 @@ class Segmenter:
                "feed_max": 0, "ov": {}, "tool_changes": [], "tc": None, "measurements": [],
                "zeroing_in_job": [], "cmds": {}, "header_cmds": hdr, "program_end_t": None,
                "z_min": None, "z_max": None, "bbox": None, "last_pos": st["pos"], "alarms": [],
-               "sticks_out": [], "tr": None, "trace_n": 0, "before": gap, "partial": False}
+               "sticks_out": [], "tr": None, "trace_n": 0, "before": gap, "partial": False,
+               "active_t": t, "idle_since": None}
         s["job"] = job
         s["gap"] = new_gap(t)
         s["last_motion_ln_t"] = t
@@ -445,7 +453,11 @@ class Segmenter:
                                    "spindle", "spindle_cmds", "feed_max", "tool_changes", "measurements",
                                    "zeroing_in_job", "header_cmds", "z_min", "z_max", "bbox", "last_pos",
                                    "alarms", "sticks_out", "trace_n", "before", "partial")}
+        waiting = 0.0
+        if job.get("idle_since") is not None and cause not in ("program_end", "unmarked", "open"):
+            waiting = max(0.0, t - job["idle_since"])
         rec.update({
+            "waiting_at_end_s": round(waiting, 1),
             "end": t, "duration_s": round(t - job["start"], 1), "outcome": outcome, "ended_by": ended_by,
             "detail": detail, "alarm_code": alarm_code,
             "run_s": round(job["run_s"], 1), "hold_s": round(job["hold_s"], 1),
@@ -467,7 +479,7 @@ class Segmenter:
         s = self.s
         clean = s["shutdown_t"] is not None and s["last_t"] is not None and s["last_t"] - s["shutdown_t"] <= 180
         if s["job"]:
-            self._close(s["last_t"] or t, "boot",
+            self._close(s.get("cm_t") or s["last_t"] or t, "boot",
                         "the computer was shut down with the job open" if clean
                         else "no shutdown lines before the next boot: power was cut")
         self.emit("event", {"t": t, "kind": "boot", "previous_ended": s["last_t"],
