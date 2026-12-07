@@ -1,0 +1,16 @@
+[Unit]
+Description=CNC job log: one record per Carbide Motion job, and a copy of each file loaded
+Documentation=https://github.com/flyinthelyceum/fabrication/blob/master/specs/2026-12-07-cnc-job-log.md
+
+[Service]
+# Reads the journal and three files. Opens no serial port and touches no window or process.
+ExecStart=/usr/bin/python3 -u %h/.local/lib/cm-joblog/cm_joblog.py --follow
+Restart=always
+RestartSec=10
+Nice=15
+IOSchedulingClass=idle
+CPUQuota=25%
+MemoryMax=300M
+
+[Install]
+WantedBy=default.target
