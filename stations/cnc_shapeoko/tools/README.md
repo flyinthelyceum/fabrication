@@ -4,6 +4,14 @@ Canonical, editable list lives in the Google Sheet "CNC Station – Tool List v1
 `tool_list.csv` and `tool_list_add.csv` here are point-in-time snapshots of the Sheet's TRAY and ADD tabs, committed for the build123d tray generator to read.
 Regenerate by exporting the Sheet's TRAY tab (File > Download > CSV) over `tool_list.csv`, and the ADD tab over `tool_list_add.csv` — never hand-edit these snapshots, with one exception: `capture_ingest.py` upserts the row it just captured, and the same row lands in the Sheet through the CAPTURE tab, so the two stay in step. The ADD tab's subtotal rows (blank id) are dropped from the snapshot.
 
+## Cutter stock is Amana (Jared, 2026-12-09)
+
+"Spec Amana tools from here on out." Every new cutter is an Amana part, the Spektra-coated `-K` where one exists, bought from the cheapest verified reseller that day (amanatool.com blocks fetches). Reasons: Amana is the only maker here that publishes chipload charts (the `MAN-` rows in `feeds/feeds_library.csv`), and the shop already runs its 46170-K, 46202-K, 51502-Z, 46227 and 46375. Carbide 3D's own cutters stay in use until they wear out and are not re-bought; its V-bits and etchers are kept.
+
+- **The one 1/8 downcut is the 46227-K** (TRAY T080, two standing in D1 SHEET; T081, four sealed in D2's BIN). Students break 1/8 bits by feed and plunge error, so keep six; reorder when the D2 bin is empty. The 46340 (broken 2026-12-09) and the C3D #102 are not re-bought.
+- **The standard kit** is ADD rows A035-A041: 46227-K x6 (ordered first), 46102-K upcut, 46379 ball, 45625 90 deg V, 51404-K O-flute, 46170-K x4 and 46202-K x2 spares.
+- **D1 is full** (450 of 463 mm). A second standing row in any strip overflows it, which is why spares go to D2's BIN. Re-run `python -m stations.cnc_shapeoko.parts.inserts` after any purchase and read the "no home" notes.
+
 ## Pick the cutter from this library before writing a toolpath (2026-12-03)
 
 `python3 tools/pick_cutter.py --depth <deepest cut, in> [--dia 0.25] [--kind flat|compression|ball|vee]` lists every cutter on hand that can make the cut, best first, with the feeds library rows that exist for it. `--vee` lists the V-bits. It reads `tool_list.csv` (what the shop owns) and `cutter_geometry.csv` (cutting length, flutes, direction, upcut length, V angle, each with its source and the date it was read). A cutter without a geometry row prints as UNKNOWN: read the maker's page and add the row. Carbide 3D's shop answers a plain fetch with a bot check; it loads in headed Chrome through Playwright.

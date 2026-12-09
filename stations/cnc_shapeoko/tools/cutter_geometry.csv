@@ -14,3 +14,5 @@ T075,flat,3.175,12.7,2,down,,,tool_list.csv note 2026-10-07,2026-10-07
 T076,flat,3.175,12.7,2,down,,,tool_list.csv note 2026-10-07,2026-10-07
 T077,ball,3.175,12.7,2,up,,,tool_list.csv note 2026-10-07,2026-10-07
 T079,drag,0,,,,,,tool_list.csv note 2026-10-07: MC Etcher diamond drag bits one 90 deg and one 120 deg; spindle off,2026-10-07
+T080,flat,3.175,12.7,2,down,,,generalcuttingtools.com/product/amana-46227-k/ (1/8 D x 1/2 CH x 1/8 shank; Spektra),2026-12-09
+T081,flat,3.175,12.7,2,down,,,same as T080 (sealed spares),2026-12-09
